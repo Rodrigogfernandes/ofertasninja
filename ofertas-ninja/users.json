@@ -1,0 +1,43 @@
+[
+  {
+    "id": "super_admin_1",
+    "email": "superadmin@ofertasninja.com",
+    "password": "$2b$10$07/3BnuPcxtuUF.IvIqNcOT1yf/qnpKeJCq1dF8cAgU5KgQDQxRZu",
+    "name": "Super Administrador",
+    "role": "super_admin",
+    "plan": "enterprise",
+    "planExpiresAt": "2030-12-31T23:59:59.999Z",
+    "maxProducts": 999999,
+    "maxBanners": 999999,
+    "features": [
+      "all_features",
+      "user_management",
+      "system_administration",
+      "analytics",
+      "reports",
+      "integrations",
+      "priority_support"
+    ],
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "lastLogin": "2025-09-11T00:10:42.068Z",
+    "status": "active"
+  },
+  {
+    "id": "user_1757360209380",
+    "email": "rodrigo.guedes.f@gmail.com",
+    "password": "$2b$10$pln8w/fZFRoHXiEgcjrLze20IfjbyDtwN43lCG6kfF4pJ3Jcbmz.C",
+    "name": "RODRIGO GUEDES FERNANDES",
+    "role": "user",
+    "plan": "free",
+    "planExpiresAt": null,
+    "maxProducts": 10,
+    "maxBanners": 3,
+    "features": [
+      "basic_analytics",
+      "email_support"
+    ],
+    "createdAt": "2025-09-08T19:36:49.380Z",
+    "lastLogin": "2025-09-08T20:52:27.193Z",
+    "status": "active"
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "free": {
+    "name": "Gratuito",
+    "price": 0,
+    "maxProducts": 10,
+    "maxBanners": 3,
+    "features": ["basic_analytics", "email_support"],
+    "limits": {
+      "dailyClicks": 100,
+      "monthlyVisits": 1000,
+      "storage": "100MB"
+    }
+  },
+  "basic": {
+    "name": "Básico",
+    "price": 29.90,
+    "maxProducts": 100,
+    "maxBanners": 10,
+    "features": ["advanced_analytics", "reports", "email_support", "custom_domain"],
+    "limits": {
+      "dailyClicks": 1000,
+      "monthlyVisits": 10000,
+      "storage": "1GB"
+    }
+  },
+  "professional": {
+    "name": "Profissional",
+    "price": 79.90,
+    "maxProducts": 500,
+    "maxBanners": 25,
+    "features": ["advanced_analytics", "reports", "integrations", "priority_support", "custom_domain", "white_label"],
+    "limits": {
+      "dailyClicks": 5000,
+      "monthlyVisits": 50000,
+      "storage": "5GB"
+    }
+  },
+  "enterprise": {
+    "name": "Enterprise",
+    "price": 199.90,
+    "maxProducts": 1000,
+    "maxBanners": 50,
+    "features": ["advanced_analytics", "reports", "integrations", "priority_support", "custom_domain", "white_label", "api_access", "dedicated_support"],
+    "limits": {
+      "dailyClicks": "unlimited",
+      "monthlyVisits": "unlimited",
+      "storage": "20GB"
+    }
+  }
+}
+

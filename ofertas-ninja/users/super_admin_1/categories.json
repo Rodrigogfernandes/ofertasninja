@@ -1,0 +1,34 @@
+[
+  {
+    "title": "Eletrônicos",
+    "icon": "/category-icons/EletrÃ´nicos-1754802403966.png"
+  },
+  {
+    "title": "Moda",
+    "icon": "/category-icons/Moda-1754920344751.png"
+  },
+  {
+    "title": "Casa",
+    "icon": "/category-icons/Casa-1754923855803.png"
+  },
+  {
+    "title": "Beleza",
+    "icon": "/category-icons/Beleza-1754920889037.png"
+  },
+  {
+    "title": "Esportes",
+    "icon": "/category-icons/ESPORTE-1754923591793.png"
+  },
+  {
+    "title": "Acessórios",
+    "icon": "/category-icons/Acessorios-1754921936270.png"
+  },
+  {
+    "title": "Infantil",
+    "icon": "/category-icons/Infantil-1754802333739.png"
+  },
+  {
+    "title": "Pets",
+    "icon": "/category-icons/Pets-1754802360106.png"
+  }
+]

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto - Ofertas Ninja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(900px 600px at 10% 0%, rgba(124,58,237,0.12), transparent), radial-gradient(800px 500px at 90% 20%, rgba(55,48,163,0.12), transparent), #0f172a;
+      min-height: 100vh;
+      color: #111827;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(180deg, rgba(17,24,39,0.95), rgba(17,24,39,0.6));
+      border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.5rem;
+    }
+
+    .logo-primary { color: #fbbf24; }
+    .logo-secondary { color: #fff; }
+
+    .back-button {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .back-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+    }
+
+    /* Main Container */
+    .main-container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 2rem;
+    }
+
+    /* Product Card */
+    .product-card {
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .product-header {
+      background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+      color: white;
+      padding: 1.5rem 1rem;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.3;
+    }
+
+    .product-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      font-size: 0.875rem;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+    }
+
+    .product-title { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; text-align: center; color: #fbbf24; line-height: 1.2; }
+
+    .product-subtitle {
+      font-size: 1.125rem;
+      color: #d1d5db;
+      font-weight: 400;
+      text-align: center;
+    }
+
+    /* Product Content */
+    .product-content {
+      padding: 1rem 1rem;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .product-image-section {
+      position: relative;
+    }
+
+    .product-image-container { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 20px; padding: 2rem; display: flex; align-items: center; justify-content: center; min-height: 400px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1); border: 1px solid rgba(148, 163, 184, 0.25); }
+
+    .product-image {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .product-info-section {
+      display: flex;
+      flex-direction: column;
+      margin-right: 15px;
+      gap: 2rem;
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+      border-radius: 16px;
+      padding: 1.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .info-title {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .info-content {
+      color: #6b7280;
+      line-height: 1.6;
+      font-size: 1rem;
+    }
+
+    .product-description { background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); border-radius: 16px; padding: 2rem; border: 1px solid rgba(148, 163, 184, 0.25); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+
+    .description-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .description-text {
+      color: #4b5563;
+      line-height: 1.7;
+      font-size: 1rem;
+      white-space: pre-wrap;
+    }
+
+    /* Action Buttons */
+    .product-actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .action-button {
+      flex: 1;
+      min-width: 200px;
+      padding: 1rem 2rem;
+      border-radius: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      font-size: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-button-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: white;
+      box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+    }
+
+    .action-button-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 35px rgba(245, 158, 11, 0.4);
+    }
+
+    .action-button-secondary { background: linear-gradient(135deg, #f3f4f6, #e5e7eb); color: #374151; border: 1px solid rgba(209, 213, 219, 0.8); }
+
+    .action-button-secondary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Loading State */
+    .loading-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      /* padding: 2rem 2rem; */
+      min-height: 400px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .loading-spinner {
+      width: 4rem;
+      height: 4rem;
+      border: 4px solid #f3f4f6;
+      border-top: 4px solid #f59e0b;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1.5rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .loading-text {
+      color: #6b7280;
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    /* Error State */
+    .error-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      min-height: 400px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    }
+
+    .error-icon {
+      width: 4rem;
+      height: 4rem;
+      color: #ef4444;
+      margin-bottom: 1.5rem;
+    }
+
+    .error-title {
+      color: #1f2937;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .error-subtitle {
+      color: #6b7280;
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-container {
+        padding: 0 1rem;
+        margin: 1rem auto;
+      }
+
+      .header-content {
+        padding: 1rem;
+      }
+
+      .product-header {
+        padding: 2rem 1.5rem;
+      }
+
+      .product-title {
+        font-size: 2rem;
+      }
+
+      .product-content {
+        padding: 2rem 1.5rem;
+      }
+
+      .product-actions {
+        flex-direction: column;
+      }
+
+      .action-button {
+        min-width: auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-header {
+        padding: 1.5rem 1rem;
+      }
+
+      .product-title {
+        font-size: 1.75rem;
+      }
+
+      .product-content {
+        padding: 1.5rem 1rem;
+      }
+
+      .product-image-container {
+        min-height: 300px;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="../index.html" class="logo">
+        <span class="logo-primary">Ofertas</span>
+        <span class="logo-secondary">Ninja</span>
+      </a>
+      <a href="../index.html" class="back-button">
+        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+        </svg>
+        Voltar
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <div class="product-card">
+      <!-- Conteúdo será carregado dinamicamente -->
+      <div id="productContent" class="loading-state">
+        <div class="loading-spinner"></div>
+        <p class="loading-text">Carregando produto...</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Função para carregar produto
+    function loadProduct() {
+      console.log('=== INICIANDO CARREGAMENTO ===');
+      
+      // Pegar o código da URL
+      const pathSegments = window.location.pathname.split('/');
+      const lastSegment = pathSegments[pathSegments.length - 1];
+      
+      console.log('URL completa:', window.location.href);
+      console.log('Path segments:', pathSegments);
+      console.log('Last segment:', lastSegment);
+      
+      if (!lastSegment || lastSegment === 'produto.html') {
+        showError('Produto não encontrado', 'Verifique se a URL está correta');
+        return;
+      }
+      
+      const productCode = lastSegment;
+      console.log('Código do produto:', productCode);
+      
+      // Carregar produtos
+      console.log('Fazendo fetch para products.json...');
+      fetch('/products.json')
+        .then(response => {
+          console.log('Response status:', response.status);
+          console.log('Response ok:', response.ok);
+          if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+          }
+          return response.json();
+        })
+        .then(products => {
+          console.log('Produtos carregados:', products.length);
+          console.log('Produtos:', products);
+          
+          const product = products.find(p => p.sequentialId === productCode);
+          console.log('Produto encontrado:', product);
+          
+          if (product) {
+            displayProduct(product);
+          } else {
+            showError('Produto não encontrado', `Produto com código "${productCode}" não existe`);
+          }
+        })
+        .catch(error => {
+          console.error('Erro ao carregar produto:', error);
+          showError('Erro ao carregar produto', error.message);
+        });
+    }
+
+    // Função para registrar clique no produto
+    function registerProductClick(productId) {
+      console.log('Registrando clique para produto:', productId);
+      
+      // Usar novo endpoint com data
+      fetch('/api/register-click', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ productId })
+      })
+      .then(response => {
+        if (response.ok) {
+          console.log('Clique registrado com sucesso');
+        } else {
+          console.error('Erro ao registrar clique');
+        }
+      })
+      .catch(error => {
+        console.error('Erro ao salvar clique:', error);
+      });
+    }
+
+    // Função para exibir produto
+    function displayProduct(product) {
+      console.log('Exibindo produto:', product);
+      
+      // Registrar clique no produto
+      registerProductClick(product.id);
+      
+      const content = document.getElementById('productContent');
+      
+      content.innerHTML = `
+        <div class="product-header">
+          <div class="product-badge">
+            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+            </svg>
+            Produto #${product.sequentialId || ''}
+          </div>
+          <h1 class="product-title">${product.title}</h1>
+        
+        </div>
+        
+        <div class="product-content">
+          <div class="product-grid">
+            <div class="product-image-section">
+              <div class="product-image-container">
+                <img src="${product.image}" alt="${product.title}" class="product-image" />
+              </div>
+            </div>
+            
+            <div class="product-info-section">
+              <div class="info-card">
+                <div class="info-title">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  Informações do Produto
+                </div>
+                <div class="info-content">
+                  <p><strong>ID:</strong> ${product.id}</p>
+                  <p><strong>Código:</strong> ${product.sequentialId}</p>
+                  <p><strong>Link da Oferta:</strong> <a href="${product.link}" target="_blank" style="color: #f59e0b; text-decoration: underline;">Ver no site original</a></p>
+                </div>
+              </div>
+              
+              <div class="product-description">
+                <div class="description-title">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                  Descrição
+                </div>
+                <div class="description-text">${product.description}</div>
+              </div>
+              
+              <div class="product-actions">
+                <a href="/api/click?product=${encodeURIComponent(product.id)}" 
+                   class="action-button action-button-primary" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                  Ver Oferta
+                </a>
+               
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Atualizar título da página
+      document.title = `${product.title} - Ofertas Ninja`;
+    }
+
+    // Função para exibir erro
+    function showError(title, subtitle) {
+      console.log('Exibindo erro:', title, subtitle);
+      const content = document.getElementById('productContent');
+      
+      content.innerHTML = `
+        <div class="error-state">
+          <svg class="error-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <p class="error-title">${title}</p>
+          <p class="error-subtitle">${subtitle}</p>
+          <a href="../index.html" class="action-button action-button-secondary">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Voltar ao Início
+          </a>
+        </div>
+      `;
+    }
+
+    // Carregar produto quando a página carregar
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('DOM carregado, iniciando loadProduct...');
+      loadProduct();
+    });
+  </script>
+</body>
+
+</html> 
+</html> 

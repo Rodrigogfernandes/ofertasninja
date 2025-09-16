@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ofertas Ninja</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* ===== RESET E CONFIGURAÇÕES BASE ===== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100vw;
+      overflow-x: hidden;
+    }
+
+    body {
+      background: var(--color-background);
+      color: var(--color-primary);
+      font-family: 'Roboto', Arial, sans-serif;
+      width: 100vw;
+      min-height: 100vh;
+      margin: 0 auto;
+      overflow-x: hidden;
+    }
+
+    /* ===== VARIÁVEIS CSS ===== */
+    :root {
+      --color-primary: #262626;
+      --color-secondary: #8e8e8e;
+      --color-button: #0095f6;
+      --color-button-hover: #0081d6;
+      --color-text: #262626;
+      --color-background: #fafafa;
+      --color-white: #fff;
+      --color-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      --color-header: linear-gradient(180deg, #4ecdc5c1, #4ecdc579, #4ecdc546, #4ecdc51a, #4ecdc500);
+    }
+
+    /* ===== CONTAINER PRINCIPAL ===== */
+    .container {
+      max-width: 100vw;
+      width: 100%;
+      background: var(--color-white);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      min-height: 100vh;
+      margin: 0 auto;
+    }
+
+    .container .sub-header {
+      padding: 10px 0;
+      background: var(--color-header);
+    }
+
+    .main {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      width: 100%;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      background: linear-gradient(to right, #111827, #7c3aed, #3730a3);
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .header-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4rem;
+      gap: 1.5rem;
+    }
+
+    /* Logo */
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-primary {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #fbbf24;
+      letter-spacing: -0.025em;
+    }
+
+    .logo-secondary {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    /* Desktop Search Box */
+    .header-search {
+      flex: 1;
+      max-width: 350px;
+      margin: 0 1rem;
+    }
+
+    .search-form {
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: white;
+      color: #111827;
+      font-size: 0.875rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #fbbf24;
+    }
+
+    /* Desktop Menu */
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .nav-link {
+      color: white;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      padding: 0.5rem 0.75rem;
+      border-radius: 0.25rem;
+    }
+
+    .nav-link:hover {
+      color: #fbbf24;
+      background: rgba(251, 191, 36, 0.1);
+    }
+
+    /* Desktop CTA Button */
+    .header-cta {
+      display: none;
+      background: #fbbf24;
+      color: #111827;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-cta:hover {
+      background: #f59e0b;
+      transform: translateY(-1px);
+    }
+
+    /* Mobile Menu Button */
+    .mobile-menu-btn {
+      padding: 0.5rem;
+      border-radius: 0.25rem;
+      background: transparent;
+      border: none;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-btn:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #fbbf24;
+    }
+
+    .mobile-menu-btn svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    /* Mobile Search Container */
+    .mobile-search-container {
+      display: none;
+      padding: 0.75rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mobile-search {
+      display: flex;
+    }
+
+    .mobile-search-input {
+      width: 100%;
+      padding: 0.5rem 1rem;
+      border-radius: 0.5rem;
+      border: none;
+      background: white;
+      color: #111827;
+      font-size: 0.875rem;
+    }
+
+    .mobile-search-input:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px #fbbf24;
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      padding: 0 1rem 1rem;
+      background: linear-gradient(to bottom, #111827, #7c3aed, #3730a3);
+      border-bottom: 1px solid #4338ca;
+    }
+
+    .mobile-menu.active {
+      display: block;
+    }
+
+    .mobile-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .mobile-nav-link {
+      display: block;
+      padding: 0.5rem;
+      color: white;
+      text-decoration: none;
+      border-radius: 0.25rem;
+      transition: all 0.2s ease;
+    }
+
+    .mobile-nav-link:hover {
+      background: #fbbf24;
+      color: #111827;
+    }
+
+    .mobile-nav-cta {
+      display: block;
+      margin-top: 0.5rem;
+      background: #fbbf24;
+      color: #111827;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      text-align: center;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .mobile-nav-cta:hover {
+      background: #f59e0b;
+    }
+
+    /* ===== BANNERS SECTION ===== */
+    .banners-container {
+      display: flex;
+      flex-direction: row;
+      gap: 5px;
+      align-items: center;
+      justify-content: center;
+      max-width: 80rem;
+      margin: 0 auto;
+      height: 236px;
+    }
+
+    /* ===== FLASH OFFERS SECTION ===== */
+    .flash-offers-section {
+      background: #fff;
+      padding: 20px 0;
+      margin: 20px 0;
+      border-top: 1px solid #e5e7eb;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    .flash-offers-header {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .flash-offers-title {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .flash-offers-title h2 {
+      color: #f59e0b;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 0;
+    }
+
+    .countdown-timer {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #111827;
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    .countdown-item {
+      background: #374151;
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+      font-size: 0.875rem;
+      min-width: 24px;
+      text-align: center;
+    }
+
+    .countdown-separator {
+      color: #fff;
+      font-weight: bold;
+      font-size: 1rem;
+    }
+
+    .view-all-link {
+      color: #f59e0b;
+      text-decoration: none;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: color 0.2s ease;
+    }
+
+    .view-all-link:hover {
+      color: #d97706;
+    }
+
+    .flash-offers-carousel {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      position: relative;
+    }
+
+    .flash-offers-container {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 10px 0;
+      cursor: grab;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+    }
+
+    .flash-offers-container:active {
+      cursor: grabbing;
+    }
+
+    .flash-offers-container::-webkit-scrollbar {
+      display: none;
+    }
+
+    .flash-offers-container {
+      -webkit-scrollbar: none;
+    }
+
+    .flash-carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+
+    .flash-carousel-arrow:hover {
+      background: #f9fafb;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .flash-carousel-arrow.next {
+      right: 0;
+    }
+
+    .flash-carousel-arrow.prev {
+      left: 0;
+    }
+
+    /* Ocultar botão da esquerda inicialmente */
+    .flash-carousel-arrow.prev {
+      display: none;
+    }
+
+    /* Flash Offer Card */
+    .flash-offer-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding: 12px;
+      min-width: 200px;
+      max-width: 200px;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: 1px solid #f3f4f6;
+    }
+
+    .flash-offer-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .flash-offer-image-container {
+      position: relative;
+      width: 100%;
+      height: 174px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #f9fafb;
+      margin-bottom: 8px;
+    }
+
+    .flash-offer-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .flash-offer-badges {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .badge-oficial {
+      background: #dc2626;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .badge-indicado {
+      background: #f59e0b;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .badge-discount {
+      background: #fbbf24;
+      color: #111827;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .flash-offer-content {
+      text-align: center;
+    }
+
+    .flash-offer-shipping {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      color: #374151;
+      margin-bottom: 8px;
+    }
+
+    .flash-offer-shipping svg {
+      width: 12px;
+      height: 12px;
+    }
+
+    .flash-offer-price {
+      color: #dc2626;
+      font-size: 1.125rem;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .flash-offer-status {
+      background: #f59e0b;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 4px 8px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .flash-offer-status.popular {
+      background: #f59e0b;
+    }
+
+    .flash-offer-status.sold {
+      background: #dc2626;
+    }
+
+    .flash-offer-status.limited {
+      background: #f59e0b;
+    }
+
+    /* ===== CARROSSEL PRINCIPAL ===== */
+    .main-carousel-container {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 800px;
+      height: 100%;
+      background: white;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .main-carousel {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .main-carousel a {
+      width: 100%;
+      height: 237px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .main-carousel img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      transform: translateX(100%);
+      opacity: 1;
+    }
+
+    .main-carousel img.current {
+      transform: translateX(0);
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .main-carousel img.next {
+      transform: translateX(100%);
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .main-carousel img.prev {
+      transform: translateX(-100%);
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .main-carousel img.sliding-in-right {
+      transform: translateX(0);
+      opacity: 1;
+      z-index: 3;
+    }
+
+    .main-carousel img.sliding-in-left {
+      transform: translateX(0);
+      opacity: 1;
+      z-index: 3;
+    }
+
+    .main-carousel img.sliding-out-right {
+      transform: translateX(100%);
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .main-carousel img.sliding-out-left {
+      transform: translateX(-100%);
+      opacity: 1;
+      z-index: 1;
+    }
+
+    /* ===== SETAS DO CARROSSEL ===== */
+    .carousel-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(17, 24, 39, 0.8);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 10;
+      width: 30px;
+      height: 50px;
+      padding: 5px !important;
+      opacity: 0.5;
+    }
+
+    .carousel-arrow:hover {
+      background: rgba(17, 24, 39, 0.9);
+    }
+
+    .carousel-arrow.prev {
+      left: 0;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+
+    .carousel-arrow.next {
+      right: 0;
+      border-radius: 0.5rem 0 0 0.5rem;
+    }
+
+    .carousel-arrow svg {
+      width: 1.5rem;
+      height: 1.5rem;
+    }
+
+    /* Indicadores do Carrossel */
+    .carousel-indicators {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.5rem;
+      z-index: 10;
+    }
+
+    .carousel-indicator {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      border: 1px solid #9ca3af;
+      background: rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-indicator:hover {
+      background: #fbbf24;
+      border-color: #fbbf24;
+    }
+
+    .carousel-indicator.active {
+      background: #fbbf24;
+      border-color: #fbbf24;
+      transform: scale(1.25);
+    }
+
+    /* ===== BANNERS SECUNDÁRIOS ===== */
+    .secondary-banners {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+      width: 386px;
+      min-width: 386px;
+      max-width: 386px;
+      height: 100%;
+
+    }
+
+    .secondary-banner {
+      display: block;
+      border-radius: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      transition: box-shadow 0.2s ease;
+      text-decoration: none;
+    }
+
+    .secondary-banner:hover {
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .secondary-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* ===== GRID DE PRODUTOS ===== */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+      padding: 5px;
+    }
+
+    /* ===== FILTER BAR ===== */
+    .filters-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 4px 6px;
+      position: sticky;
+      top: 64px;
+      background: #fff;
+      z-index: 10;
+    }
+
+    .category-carousel {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 6px 0;
+      scrollbar-width: thin;
+    }
+
+    .cat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .cat-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 1px solid #e5e7eb;
+    }
+
+    .cat-title {
+      font-size: 10px;
+      color: #374151;
+      max-width: 60px;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .category-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip {
+      border: 1px solid #e5e7eb;
+      color: #374151;
+      padding: 6px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      background: #f9fafb;
+      cursor: pointer;
+      transition: all .2s ease;
+      user-select: none;
+    }
+
+    .chip:hover {
+      background: #f3f4f6;
+    }
+
+    .chip.active {
+      background: #fbbf24;
+      color: #111827;
+      border-color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .sort-select {
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 6px 10px;
+      background: #fff;
+      color: #111827;
+      font-size: 12px;
+    }
+
+    /* ===== CARD DO PRODUTO ===== */
+    .product-card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #f3f4f6;
+      transition: all 0.3s ease;
+      min-height: 320px;
+      cursor: pointer;
+    }
+
+    .product-card:hover {
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      transform: translateY(-4px);
+      border-color: #fbbf24;
+      cursor: pointer;
+    }
+
+    /* Badge ID */
+    .product-badge {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 20;
+    }
+
+    .badge-id {
+      background: linear-gradient(to right, #fbbf24, #f59e0b);
+      color: #111827;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 0.25rem 0.75rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Container da imagem */
+    .product-image-container {
+      position: relative;
+      width: 100%;
+      height: 12rem;
+      background: linear-gradient(to bottom right, #f9fafb, #f3f4f6);
+      border-radius: 1rem 1rem 0 0;
+      overflow: hidden;
+      transition: transform 0.3s ease;
+    }
+
+    .product-card:hover .product-image-container {
+      transform: scale(1.05);
+    }
+
+    .product-image {
+      width: 100%;
+      height: 100%;
+      /* object-fit: contain; */
+      transition: opacity 0.3s ease;
+    }
+
+    .product-image:not([src]),
+    .product-image[src=""] {
+      opacity: 0;
+    }
+
+    .image-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0);
+      transition: all 0.3s ease;
+    }
+
+    .product-card:hover .image-overlay {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    /* Container do conteúdo */
+    .product-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem 1rem 0.5rem 1rem;
+      margin-bottom: 2rem; /* Espaço para os preços posicionados absolutamente */
+    }
+
+    /* Título do produto */
+    .product-title {
+      font-weight: bold;
+      font-size: 1.125rem;
+      color: #111827;
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+      display: -webkit-box;
+      line-clamp: 2;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      transition: color 0.2s ease;
+    }
+
+    .product-card:hover .product-title {
+      color: #d97706;
+    }
+
+    /* Descrição do produto */
+    .product-description {
+      color: #4b5563;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      line-height: 1.5;
+      display: -webkit-box;
+      line-clamp: 3;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    /* Container dos preços */
+    .product-prices-container {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 0.75rem;
+      z-index: 10;
+    }
+
+    /* Preço antigo (riscado) */
+    .product-old-price {
+      color: #6b7280;
+      font-size: 0.875rem;
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+
+    /* Preço atual */
+    .product-current-price {
+      color: #dc2626;
+      font-size: 1.125rem;
+      font-weight: bold;
+      background: rgba(255, 255, 255, 0.95);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.25rem;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+
+
+    /* Efeito de brilho */
+    .shine-effect {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transform: translateX(-100%);
+      transition: transform 1s ease;
+    }
+
+    .product-card:hover .shine-effect {
+      transform: translateX(100%);
+    }
+
+    /* Estados de loading e erro */
+    .loading-state,
+    .error-state,
+    .empty-state {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1rem;
+    }
+
+    .loading-spinner {
+      width: 4rem;
+      height: 4rem;
+      border: 4px solid #fbbf24;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 1rem;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .state-icon {
+      width: 4rem;
+      height: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .state-title {
+      color: #6b7280;
+      font-size: 1.125rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .state-subtitle {
+      color: #9ca3af;
+      font-size: 0.875rem;
+    }
+
+
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: linear-gradient(to right, #1f2937, #7c3aed, #3730a3);
+      color: white;
+      margin-top: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #fbbf24, transparent);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+
+    .footer-section {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .footer-section h3 {
+      color: #fbbf24;
+      font-size: 1.125rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-section h3 svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-links a {
+      color: #d1d5db;
+      text-decoration: none;
+      transition: color 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .footer-links a:hover {
+      color: #fbbf24;
+    }
+
+    .footer-links a svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .footer-brand {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo .brand-text {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .footer-logo .brand-primary {
+      color: #fbbf24;
+    }
+
+    .footer-logo .brand-secondary {
+      color: white;
+    }
+
+    .footer-description {
+      color: #9ca3af;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .social-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: rgba(251, 191, 36, 0.1);
+      border: 1px solid rgba(251, 191, 36, 0.3);
+      border-radius: 50%;
+      color: #fbbf24;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .social-link:hover {
+      background: #fbbf24;
+      color: #1f2937;
+      transform: translateY(-2px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(156, 163, 175, 0.2);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      text-align: center;
+    }
+
+    .footer-bottom-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-copyright {
+      color: #9ca3af;
+      font-size: 0.875rem;
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .footer-legal a {
+      color: #d1d5db;
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-legal a:hover {
+      color: #fbbf24;
+    }
+
+    .footer-stats {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      color: #fbbf24;
+      font-size: 1.25rem;
+      font-weight: bold;
+      display: block;
+    }
+
+    .stat-label {
+      color: #9ca3af;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ===== RESPONSIVIDADE COMPLETA ===== */
+
+    /* ===== MOBILE PEQUENO (320px - 375px) ===== */
+    @media (max-width: 374px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .flash-offers-section {
+        padding: 15px 0;
+        margin: 15px 0;
+      }
+
+      .flash-offers-header {
+        padding: 0 15px;
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .flash-offers-title {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+      }
+
+      .flash-offers-title h2 {
+        font-size: 1.25rem;
+      }
+
+      .countdown-timer {
+        padding: 6px 10px;
+      }
+
+      .countdown-item {
+        padding: 3px 6px;
+        font-size: 0.75rem;
+        min-width: 20px;
+      }
+
+      .flash-offers-carousel {
+        padding: 0 15px;
+      }
+
+      .flash-offer-card {
+        min-width: 160px;
+        max-width: 160px;
+        padding: 10px;
+      }
+
+      .flash-offer-image-container {
+        height: 100px;
+      }
+
+      .flash-carousel-arrow {
+        width: 35px;
+        height: 35px;
+      }
+
+      .main {
+        padding: 0 0.5rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.5rem;
+        padding: 0.5rem;
+      }
+
+      .product-card {
+        min-height: 280px;
+      }
+
+      .product-image-container {
+        height: 8rem;
+      }
+
+      .product-content {
+        padding: 0.75rem;
+      }
+
+      .product-title {
+        font-size: 0.875rem;
+        line-height: 1.2;
+      }
+
+      .product-description {
+        font-size: 0.75rem;
+        line-height: 1.3;
+      }
+
+      .product-button {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+      }
+
+      /* Header Mobile */
+      .header-content {
+        height: 3.5rem;
+        gap: 0.5rem;
+      }
+
+      .header-logo {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .logo-primary {
+        font-size: 1.25rem;
+      }
+
+      .logo-secondary {
+        font-size: 1rem;
+      }
+
+      .header-search {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: block;
+      }
+
+      .mobile-search-input {
+        font-size: 0.875rem;
+        padding: 0.5rem 0.75rem;
+      }
+
+      .banners-container {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .main-carousel-container {
+        height: 112px;
+      }
+
+      .banners-container {
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+        align-items: center;
+        justify-content: center;
+        max-width: 80rem;
+        margin: 0 auto;
+        height: 112px;
+      }
+
+      .main-carousel a {
+
+        height: 112px;
+      }
+
+      .carousel-arrow.next {
+        right: 0;
+        border-radius: 0.5rem 0 0 0.5rem;
+      }
+
+      .carousel-arrow {
+
+        width: 25px;
+        height: 3rem;
+      }
+
+
+      .secondary-banners {
+        display: none !important;
+      }
+
+      .footer-content {
+        padding: 2rem 0.75rem 1.5rem;
+      }
+
+      .footer-grid {
+        display: none !important;
+      }
+
+      .footer-social {
+        gap: 0.75rem;
+      }
+
+      .social-link {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .footer-stats {
+        gap: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .modal {
+        width: 95vw;
+        max-height: 95vh;
+      }
+
+      .modal-content {
+        padding: 1.5rem;
+        max-height: 70vh;
+      }
+
+      .modal-image-container {
+        height: 200px;
+      }
+
+      .modal-actions {
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .modal-button {
+        padding: 0.875rem 1.25rem;
+      }
+
+      .modal-title {
+        font-size: 1.25rem;
+      }
+
+      .modal-description {
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ===== MOBILE MÉDIO (376px - 425px) ===== */
+    @media (min-width: 375px) and (max-width: 424px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0 0.75rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+        /* padding: 0.75rem; */
+      }
+
+      .product-card {
+        min-height: 300px;
+      }
+
+      .product-image-container {
+        height: 9rem;
+      }
+
+      /* Header Mobile */
+      .header-content {
+        height: 4rem;
+        gap: 0.75rem;
+      }
+
+      .logo-primary {
+        font-size: 1.375rem;
+      }
+
+      .logo-secondary {
+        font-size: 1.125rem;
+        color: white;
+      }
+
+      .header-search {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: block;
+      }
+
+      .banners-container {
+        flex-direction: column;
+        height: auto;
+      }
+
+      .main-carousel-container {
+        height: 112px;
+      }
+
+      .banners-container {
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+        align-items: center;
+        justify-content: center;
+        max-width: 80rem;
+        margin: 0 auto;
+        height: 112px;
+      }
+
+      .main-carousel a {
+
+        height: 112px;
+      }
+
+      .carousel-arrow.next {
+        right: 0;
+        border-radius: 0.5rem 0 0 0.5rem;
+      }
+
+      .carousel-arrow {
+
+        width: 25px;
+        height: 3rem;
+      }
+
+
+      .secondary-banners {
+        display: none;
+      }
+
+      .footer-content {
+        padding: 2.5rem 1rem 2rem;
+      }
+
+      .footer-grid {
+        display: none !important;
+      }
+    }
+
+    /* ===== MOBILE GRANDE (426px - 639px) ===== */
+    @media (min-width: 425px) and (max-width: 639px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0 1rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        padding: 1.25rem;
+      }
+
+      .product-card {
+        min-height: 360px;
+      }
+
+      .product-image-container {
+        height: 12rem;
+      }
+
+      .product-content {
+        padding: 1.25rem;
+      }
+
+      /* Header Mobile */
+      .header-content {
+        height: 4.5rem;
+        gap: 1rem;
+      }
+
+      .header-search {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: block;
+      }
+
+      .banners-container {
+        flex-direction: column;
+
+        height: auto;
+      }
+
+      .main-carousel-container {
+
+        height: 130px;
+      }
+
+      .banners-container {
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+        align-items: center;
+        justify-content: center;
+        max-width: 80rem;
+        margin: 0 auto;
+        height: 130px;
+      }
+
+      .main-carousel a {
+
+        height: 130px;
+      }
+
+      .carousel-arrow.next {
+        right: 0;
+        border-radius: 0.5rem 0 0 0.5rem;
+      }
+
+      .carousel-arrow {
+
+        width: 25px;
+        height: 3rem;
+      }
+
+      .secondary-banners {
+        display: none !important;
+      }
+
+      .footer-content {
+        padding: 3rem 1.25rem 2.5rem;
+      }
+
+      .footer-grid {
+        display: none !important;
+      }
+
+      .modal-content {
+        padding: 1.75rem;
+      }
+    }
+
+    /* ===== TABLET (640px - 767px) ===== */
+    @media (min-width: 640px) and (max-width: 767px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0 1.5rem;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+        padding: 1.5rem;
+      }
+
+      .product-card {
+        min-height: 380px;
+      }
+
+      .product-image-container {
+        height: 13rem;
+      }
+
+      /* Header Desktop */
+      .header-content {
+        height: 5rem;
+        gap: 1.25rem;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+
+      .header-cta {
+        display: block;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: none;
+      }
+
+      .banners-container {
+        flex-direction: row;
+
+      }
+
+      .main-carousel-container {
+        height: 280px;
+      }
+
+      .main-carousel a {
+        height: 280px;
+      }
+
+      .secondary-banners {
+        display: flex !important;
+        width: 280px;
+        max-width: 280px;
+      }
+
+      .footer-content {
+        padding: 3.5rem 1.5rem 3rem;
+      }
+
+      .footer-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem;
+      }
+
+      .carousel-arrow {
+        display: flex;
+        padding: 0.75rem;
+      }
+
+      .carousel-arrow svg {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
+
+    /* ===== TABLET GRANDE (768px - 1023px) ===== */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        padding: 0 5px;
+      }
+
+      .product-card {
+        min-height: 320px;
+      }
+
+      .product-image-container {
+        height: 12rem;
+      }
+
+      .product-content {
+        padding: 0.5rem;
+      }
+
+      /* Header Desktop */
+      .header-content {
+        height: 5.5rem;
+        gap: 1.5rem;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+
+      .header-cta {
+        display: block;
+      }
+
+      .container .sub-header {
+        padding: 6px 0;
+        background: var(--color-header);
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: none;
+      }
+
+      .banners-container {
+        height: 150px;
+      }
+
+      .main-carousel-container {
+        height: 150px;
+      }
+
+      .main-carousel a {
+        height: 150px;
+      }
+
+      .secondary-banners {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 6px;
+        min-width: 224px;
+        max-width: 250px;
+        height: 100%;
+      }
+
+
+      .footer-content {
+        padding: 4rem 2rem 3.5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+      }
+
+      .carousel-arrow {
+        display: flex;
+        padding: 0.75rem;
+      }
+
+      .carousel-arrow svg {
+        width: 1.75rem;
+        height: 1.75rem;
+      }
+    }
+
+    /* ===== DESKTOP PEQUENO (1024px - 1279px) ===== */
+    @media (min-width: 1024px) and (max-width: 1279px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0 5px;
+      }
+
+      .container .sub-header {
+        padding: 5px 0;
+        background: var(--color-header);
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 5px;
+        padding: 5px;
+      }
+
+      .product-card {
+        min-height: 320px;
+      }
+
+      .product-content {
+        padding: 10px;
+      }
+
+      .product-image-container {
+        max-height: 16rem !important;
+        height: 16rem;
+      }
+
+      /* Header Desktop */
+      .header-content {
+        height: 5rem;
+        gap: 5px;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+
+      .header-cta {
+        display: block;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: none;
+      }
+
+      .banners-container {
+        margin: 0 10px;
+        height: 180px;
+      }
+
+      /* .main-carousel-container {
+        height: 182px;
+      } */
+
+      .main-carousel a {
+        height: 182px;
+      }
+
+      .main-carousel-container {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 800px;
+        height: 100%;
+        background: white;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .secondary-banners {
+        min-width: 225px;
+        max-width: 292px;
+        height: 185px;
+        gap: 5px;
+      }
+
+
+      .footer-content {
+        padding: 4.5rem 2.5rem 4rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3.5rem;
+      }
+
+      .carousel-arrow {
+        padding: 1rem;
+      }
+
+      .carousel-arrow svg {
+        width: 2rem;
+        height: 2rem;
+      }
+
+      .carousel-indicator {
+        width: 1rem;
+        height: 1rem;
+      }
+    }
+
+
+    /* ===== DESKTOP MÉDIO (1280px - 1535px) ===== */
+    @media (min-width: 1280px) and (max-width: 1535px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0 5px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        padding: 5px;
+      }
+
+      .product-card {
+        min-height: 15.5rem;
+      }
+
+      .product-image-container {
+        max-height: 11rem !important;
+        height: 11rem;
+      }
+
+      /* Header Desktop */
+      .header-content {
+        height: 6.5rem;
+        gap: 2.5rem;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+
+      .header-cta {
+        display: block;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: none;
+      }
+
+      .main-carousel-container {
+        height: 237px;
+      }
+
+      .main-carousel a {
+        height: 237px;
+      }
+
+      .secondary-banners {
+        min-width: 225px;
+        max-width: 385px;
+      }
+
+      .footer-content {
+        padding: 5rem 3rem 4.5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4rem;
+      }
+    }
+
+    /* ===== DESKTOP GRANDE (1536px+) ===== */
+    @media (min-width: 1536px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0 5px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 5px;
+        padding: 5px;
+      }
+
+      .product-card {
+        min-height: 320px;
+      }
+
+      .product-image-container {
+        max-height: 16rem !important;
+        height: 16rem;
+      }
+
+      /* Header Desktop */
+      .header-content {
+        height: 6rem;
+        gap: 2rem;
+      }
+
+      .header-nav {
+        display: flex;
+      }
+
+      .header-cta {
+        display: block;
+      }
+
+      .mobile-menu-btn {
+        display: none;
+      }
+
+      .mobile-search-container {
+        display: none;
+      }
+
+      /* ---------------------------------------------------------- */
+
+      .main-carousel-container {
+        height: 237px;
+      }
+
+      .main-carousel a {
+        height: 237px;
+      }
+
+      .secondary-banners {
+        min-width: 225px;
+        max-width: 385px;
+      }
+
+
+      /* ---------------------------------------------------------- */
+      .footer-content {
+        padding: 6rem 3.5rem 5rem;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4.5rem;
+      }
+    }
+
+    /* ===== TELAS ULTRA-WIDE (1920px+) ===== */
+    @media (min-width: 1920px) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .main {
+        padding: 0 5px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(6, 1fr);
+        gap: 5px;
+        padding: 5px;
+      }
+
+      .product-card {
+        min-height: 320px;
+      }
+
+      .product-image-container {
+        max-height: 16rem !important;
+        height: 16rem;
+      }
+
+      .banners-container {
+        max-width: 100%;
+
+      }
+
+      .main-carousel-container {
+        height: 182px;
+      }
+
+      .main-carousel a {
+        height: 182px;
+        justify-content: center;
+      }
+
+
+
+    }
+
+    /* ===== ORIENTAÇÃO LANDSCAPE EM MOBILE ===== */
+    @media (max-width: 768px) and (orientation: landscape) {
+      .container {
+        max-width: 100vw;
+        margin: 0 auto;
+      }
+
+      .header-content {
+        height: 4rem;
+      }
+
+      .main-carousel-container {
+        height: 150px;
+      }
+
+      .main-carousel a {
+        height: 150px;
+      }
+
+      .product-image-container {
+        height: 10rem;
+      }
+    }
+
+    /* ===== TELAS TOUCH ===== */
+    @media (hover: none) and (pointer: coarse) {
+      .product-button {
+        min-height: 30px;
+      }
+
+      .modal-button {
+        min-height: 44px;
+      }
+
+      .carousel-arrow {
+        min-width: 30px;
+        min-height: 44px;
+      }
+
+      .carousel-indicator {
+        min-width: 12px;
+        min-height: 12px;
+      }
+    }
+
+    /* Voltar ao topo */
+    .back-to-top {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: none;
+      background: linear-gradient(to right, #fbbf24, #f59e0b);
+      color: #111827;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 200;
+    }
+
+    .back-to-top.visible {
+      display: flex;
+    }
+
+    .back-to-top:hover {
+      filter: brightness(0.98);
+      transform: translateY(-1px);
+    }
+
+    /* removed visits chip */
+  </style>
+  
+  <script>
+    // Carregar dados de visitas para a página principal
+    if (!window.visits) {
+      // Primeiro registrar a visita
+      fetch('/api/visit-global', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      })
+      .then(r => r.json())
+      .then(data => {
+        window.visits = data;
+        // Atualizar o contador se a página já carregou
+        if (document.getElementById('footer-visits')) {
+          document.getElementById('footer-visits').textContent = data.visits || 0;
+          // document.getElementById('footer-visits').textContent = data.visits || data.index || 0;
+        }
+      })
+      .catch(() => {
+        // Se falhar, tentar apenas obter os dados sem registrar
+        fetch('/api/visits-global')
+          .then(r => r.json())
+          .then(data => {
+            window.visits = data;
+            if (document.getElementById('footer-visits')) {
+              document.getElementById('footer-visits').textContent = data.visits || 0;
+              // document.getElementById('footer-visits').textContent = data.visits || data.index || 0;
+            }
+          })
+          .catch(() => {
+            window.visits = { visits: 0, index: 0 };
+          });
+      });
+    }
+  </script>
+</head>
+
+<body class="bg-white text-gray-800">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-container">
+      <div class="header-content">
+        <!-- Logo -->
+        <a href="#home" class="header-logo">
+          <span class="logo-primary">Ofertas</span>
+          <span class="logo-secondary">Ninja</span>
+        </a>
+
+        <!-- Desktop Search Box -->
+        <div class="header-search">
+          <form class="search-form" onsubmit="event.preventDefault(); searchProducts();">
+            <input type="text" id="search" placeholder="Pesquisar produtos..." class="search-input" />
+          </form>
+        </div>
+
+        <!-- Desktop Menu -->
+        <nav class="header-nav">
+          <a href="/auth.html" class="nav-link">Criar Conta</a>
+          <a href="#sobre" class="nav-link">Sobre</a>
+          <a href="#contato" class="nav-link">Contato</a>
+        </nav>
+
+        <!-- Desktop CTA -->
+        <a href="#ofertas" class="header-cta">Ver Ofertas</a>
+
+        <!-- Mobile Menu Button -->
+        <button id="menuBtn" class="mobile-menu-btn">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Search -->
+      <div class="mobile-search-container">
+        <form class="mobile-search" onsubmit="event.preventDefault(); searchProducts();">
+          <input type="text" id="mobile-search" placeholder="Pesquisar produtos..." class="mobile-search-input" />
+        </form>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu">
+      <nav class="mobile-nav">
+  <a href="#home" class="mobile-nav-link">Início</a>
+  <a href="#produtos" class="mobile-nav-link">Produtos</a>
+  <a href="#sobre" class="mobile-nav-link">Sobre</a>
+  <a href="#contato" class="mobile-nav-link">Contato</a>
+  <a href="/auth.html" class="mobile-nav-link">Criar Conta</a>
+  <a href="#ofertas" class="mobile-nav-cta">Ver Ofertas</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- <body> -->
+  <div class="container">
+    <div class="sub-header">
+      <div class="banners-container">
+        <!-- Carrossel principal -->
+        <div class="main-carousel-container">
+          <div id="main-carousel" class="main-carousel">
+            <!-- Slides serão renderizados via JS -->
+          </div>
+          <!-- Setas -->
+          <button id="carousel-prev" class="carousel-arrow prev">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="carousel-next" class="carousel-arrow next">
+            <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+          <!-- Indicadores -->
+          <div id="carousel-indicators" class="carousel-indicators"></div>
+        </div>
+        <!-- Banners secundários -->
+        <div class="secondary-banners">
+          <a id="secondary-banner-1" href="#" class="secondary-banner">
+            <img src="" alt="Banner menor 1" loading="lazy" />
+          </a>
+          <a id="secondary-banner-2" href="#" class="secondary-banner">
+            <img src="" alt="Banner menor 2" loading="lazy" />
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Seção Mais Buscados do Dia -->
+    <section class="flash-offers-section">
+      <div class="flash-offers-header">
+        <div class="flash-offers-title">
+          <h2>MAIS BUSCADOS DO DIA</h2>
+          <div class="countdown-timer">
+            <span class="countdown-item">00</span>
+            <span class="countdown-separator">:</span>
+            <span class="countdown-item">30</span>
+            <span class="countdown-separator">:</span>
+            <span class="countdown-item">53</span>
+          </div>
+        </div>
+        <a href="#mais-buscados" class="view-all-link">
+          Ver Tudo <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5l7 7-7 7"/>
+          </svg>
+        </a>
+      </div>
+      
+      <div class="flash-offers-carousel">
+        <button class="flash-carousel-arrow prev" id="flash-carousel-prev">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div class="flash-offers-container" id="flash-offers-container">
+          <!-- Cards serão renderizados via JavaScript -->
+        </div>
+        <button class="flash-carousel-arrow next" id="flash-carousel-next">
+          <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+    
+    <main class="main">
+      <div class="filters-bar">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div id="category-carousel" class="category-carousel" aria-label="Categorias (carrossel)"></div>
+
+        </div>
+        <div>
+          <select id="sort-select" class="sort-select" aria-label="Ordenar">
+            <option value="recent">Mais recentes</option>
+            <option value="az">A - Z</option>
+            <option value="za">Z - A</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Search Box (Removed from here) -->
+      <!-- <div class="search-box">
+                <input type="text" id="search" placeholder="Pesquisar produtos...">
+                <button onclick="searchProducts()">Buscar</button>
+            </div> -->
+      <div class="products-grid" id="products-list">
+        <!-- Produtos serão carregados aqui -->
+      </div>
+    </main>
+  </div>
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+    });
+  </script>
+  <script>
+    // Contador de visitas
+    // removed local visits counter (kept footer stats only)
+    fetch('/api/visit', { method: 'POST' }); // incrementa visitas
+
+    // Carregar produtos
+    let allProducts = [];
+    let clicks = {};
+    let selectedCategory = 'Todos';
+    let currentSort = 'recent';
+    let currentQuery = '';
+    let categoriesConfig = [];
+    function loadProducts() {
+      const list = document.getElementById('products-list');
+      // Mostrar loading inicial
+      list.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p class="state-title">Carregando produtos...</p>
+                </div>`;
+
+      // Verificar se os dados já foram carregados pelo servidor (subdomínio)
+      if (window.products && window.products.length > 0) {
+        // Usar dados já carregados pelo servidor
+        allProducts = window.products;
+        clicks = window.clicks || {};
+        loadCategoriesConfig().then(() => buildCategories(allProducts));
+        renderProducts(applyFilters(allProducts));
+        initFlashOffers();
+      } else {
+        // Carregar produtos e cliques via arquivos JSON (para usuários não logados)
+        Promise.all([
+          fetch('products.json').then(r => r.json()),
+          fetch('clicks.json').then(r => r.json()).catch(() => ({}))
+        ])
+          .then(([products, clicksData]) => {
+            allProducts = products;
+            clicks = clicksData;
+            loadCategoriesConfig().then(() => buildCategories(products));
+            renderProducts(applyFilters(products));
+            initFlashOffers();
+          })
+          .catch(error => {
+            console.error('Erro ao carregar produtos:', error);
+            list.innerHTML = `
+                          <div class="error-state">
+                              <svg class="state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                              </svg>
+                              <p class="state-title">Erro ao carregar produtos</p>
+                              <p class="state-subtitle">Tente recarregar a página</p>
+                          </div>`;
+          });
+      }
+      function loadCategoriesConfig() {
+        // Verificar se as categorias já foram carregadas pelo servidor
+        if (window.categories && window.categories.length > 0) {
+          categoriesConfig = window.categories;
+          renderCategoryCarousel();
+          return Promise.resolve();
+        } else {
+          // Carregar categorias via arquivo JSON
+          return fetch('categories.json')
+            .then(r => r.json())
+            .then(data => { 
+              categoriesConfig = Array.isArray(data) ? data : []; 
+              renderCategoryCarousel(); 
+            })
+            .catch(error => {
+              console.log('Categorias não carregadas:', error);
+              categoriesConfig = [];
+              renderCategoryCarousel();
+            });
+        }
+      }
+      function renderCategoryCarousel() {
+        const el = document.getElementById('category-carousel');
+        if (!el) return;
+        const items = [{ title: 'Todos', icon: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='50' height='50' viewBox='0 0 24 24' fill='none' stroke='%23374151' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10'/></svg>" }, ...categoriesConfig];
+        el.innerHTML = items.map(c => `
+        <button type="button" class="cat-item" data-cat="${c.title}">
+          <img class="cat-icon" src="${c.icon}" alt="${c.title}">
+          <span class="cat-title">${c.title}</span>
+        </button>
+      `).join('');
+        el.querySelectorAll('.cat-item').forEach(btn => btn.addEventListener('click', () => {
+          selectedCategory = btn.getAttribute('data-cat');
+          renderProducts(applyFilters(allProducts));
+        }));
+      }
+    }
+    function renderProducts(products) {
+      const list = document.getElementById('products-list');
+      list.innerHTML = '';
+      if (!products.length) {
+        list.innerHTML = `
+                    <div class="empty-state">
+                        <svg class="state-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 12h6m-6-4h6m2 5.291A7.962 7.962 0 0112 15c-2.34 0-4.47-.881-6.08-2.33"></path>
+                        </svg>
+                        <p class="state-title">Nenhum produto encontrado</p>
+                        <p class="state-subtitle">Tente ajustar sua pesquisa</p>
+                    </div>`;
+        return;
+      }
+      products.forEach(prod => {
+        const el = document.createElement('div');
+        el.className = 'product-card';
+        el.innerHTML = `
+                    <!-- Badge ID -->
+                    <div class="product-badge">
+                        <span class="badge-id" title="ID do produto">#${prod.sequentialId || ''}</span>
+                    </div>
+                    
+                    <!-- Container da imagem -->
+                    <div class="product-image-container">
+                        <img src="${prod.image}" alt="${prod.title}" class="product-image" loading="lazy" />
+                        <!-- Overlay hover -->
+                        <div class="image-overlay"></div>
+                    </div>
+                    
+                    <!-- Container do conteúdo -->
+                    <div class="product-content">
+                        <!-- Título -->
+                        <h3 class="product-title">${prod.title}</h3>
+                    </div>
+                    
+                    <!-- Container dos preços (posicionado absolutamente) -->
+                    <div class="product-prices-container">
+                        <!-- Preço antigo -->
+                        <span class="product-old-price">R$ ${prod.oldPrice || '0,00'}</span>
+                        <!-- Preço atual -->
+                        <span class="product-current-price">R$ ${prod.currentPrice || prod.price || '0,00'}</span>
+                    </div>
+                    
+                    <!-- Efeito de brilho no hover -->
+                    <div class="shine-effect"></div>
+                `;
+        
+        // Tornar todo o card clicável
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', () => {
+          // Registrar clique no produto
+          registerProductClick(prod.id);
+          window.location.href = `produto/${prod.sequentialId || ''}`;
+        });
+        
+        list.appendChild(el);
+      });
+    }
+    function normalizeCategoryFromProduct(p) {
+      if (p.category && typeof p.category === 'string' && p.category.trim()) return p.category.trim();
+      const word = (p.title || '').toLowerCase().match(/[a-zà-ú]+/i);
+      return word ? (word[0].charAt(0).toUpperCase() + word[0].slice(1).toLowerCase()) : 'Outros';
+    }
+
+    // Função para registrar clique no produto
+    function registerProductClick(productId) {
+      console.log('Registrando clique para produto:', productId);
+      
+      // Se for um subdomínio, usar a API de subdomínio
+      if (window.userId) {
+        fetch(`/api/click?product=${productId}&userId=${window.userId}`, {
+          method: 'GET',
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        })
+        .then(response => {
+          if (response.ok) {
+            console.log('Clique registrado com sucesso');
+          } else {
+            console.error('Erro ao registrar clique');
+          }
+        })
+        .catch(error => {
+          console.error('Erro ao salvar clique:', error);
+        });
+      } else {
+        // Para página principal, usar API global
+        fetch('/api/click-global', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({ productId })
+        })
+        .then(response => {
+          if (response.ok) {
+            console.log('Clique registrado com sucesso');
+          } else {
+            console.error('Erro ao registrar clique');
+          }
+        })
+        .catch(error => {
+          console.error('Erro ao salvar clique:', error);
+        });
+      }
+    }
+    function buildCategories(products) { /* removido chips (apenas carrossel) */ }
+    function applyFilters(products) {
+      let filtered = products;
+      if (selectedCategory && selectedCategory !== 'Todos') {
+        filtered = filtered.filter(p => normalizeCategoryFromProduct(p) === selectedCategory);
+      }
+      if (currentQuery) {
+        const q = currentQuery.toLowerCase();
+        filtered = filtered.filter(p =>
+          p.title.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (p.sequentialId && p.sequentialId.includes(q))
+        );
+      }
+      if (currentSort === 'az') {
+        filtered = [...filtered].sort((a, b) => a.title.localeCompare(b.title, 'pt'));
+      } else if (currentSort === 'za') {
+        filtered = [...filtered].sort((a, b) => b.title.localeCompare(a.title, 'pt'));
+      } else {
+        // recent: por id timestamp (quando houver) ou mantendo ordem do arquivo
+        filtered = [...filtered];
+      }
+      return filtered;
+    }
+    function searchProducts() {
+      // Pegar o valor do input de pesquisa (desktop ou mobile)
+      const searchInput = document.getElementById('search');
+      const mobileSearchInput = document.getElementById('mobile-search');
+      currentQuery = ((searchInput ? searchInput.value : '') || (mobileSearchInput ? mobileSearchInput.value : '')).trim();
+      renderProducts(applyFilters(allProducts));
+    }
+
+    // Adicionar event listeners para ambos os inputs
+    const searchInput = document.getElementById('search');
+    const mobileSearchInput = document.getElementById('mobile-search');
+
+    if (searchInput) {
+      searchInput.addEventListener('input', searchProducts);
+    }
+
+    if (mobileSearchInput) {
+      mobileSearchInput.addEventListener('input', searchProducts);
+    }
+    const sortSelect = document.getElementById('sort-select');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', () => { currentSort = sortSelect.value; renderProducts(applyFilters(allProducts)); });
+    }
+    // loadProducts() será chamado dentro do DOMContentLoaded
+
+    // Flash Offers - Mais Buscados do Dia
+    let flashOffers = [];
+    let flashOffersLoaded = 0;
+    const FLASH_OFFERS_PER_LOAD = 3; // Carregar 3 cards por vez
+    const INITIAL_FLASH_OFFERS = 10; // Carregar 10 cards iniciais
+
+    function createFlashOfferCard(offer) {
+      return `
+        <div class="flash-offer-card" onclick="window.location.href='${offer.link}'">
+          <div class="flash-offer-image-container">
+            <img src="${offer.image}" alt="${offer.title}" class="flash-offer-image" loading="lazy">
+            <div class="flash-offer-badges">
+              ${offer.badge === 'oficial' ? '<span class="badge-oficial">Oficial</span>' : ''}
+              ${offer.badge === 'indicado' ? '<span class="badge-indicado">Indicado</span>' : ''}
+              <span class="badge-discount">-${offer.discount}%</span>
+            </div>
+          </div>
+          <div class="flash-offer-content">
+            ${offer.shipping ? `
+              <div class="flash-offer-shipping">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                </svg>
+                ${offer.shipping}
+              </div>
+            ` : ''}
+            <div class="flash-offer-price">R$ ${offer.price}</div>
+            ${offer.status ? `
+              <div class="flash-offer-status ${offer.status.type}">
+                ${offer.status.text}
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function loadFlashOffers() {
+      console.log('Iniciando loadFlashOffers');
+      // Verificar se há produtos carregados
+      if (!allProducts || allProducts.length === 0) {
+        console.log('Nenhum produto carregado ainda, usando cards de exemplo');
+        // Criar cards de exemplo se não há produtos
+        flashOffers = [
+          {
+            id: 'flash_1',
+            title: 'Salon Line Gelatina',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '54,99',
+            discount: 34,
+            badge: null,
+            shipping: null,
+            status: { type: 'sold', text: '42 ITENS VENDIDOS' },
+            link: 'produto/01',
+            clicks: 150
+          },
+          {
+            id: 'flash_2',
+            title: 'Nivea Óleo de Banho',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '27,99',
+            discount: 38,
+            badge: null,
+            shipping: null,
+            status: { type: 'sold', text: '186 ITENS VENDIDOS' },
+            link: 'produto/02',
+            clicks: 200
+          },
+          {
+            id: 'flash_3',
+            title: 'Macaco Hidráulico Vonder',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '194,90',
+            discount: 15,
+            badge: null,
+            shipping: null,
+            status: { type: 'popular', text: 'POPULAR' },
+            link: 'produto/03',
+            clicks: 80
+          },
+          {
+            id: 'flash_4',
+            title: 'Pneus 2 Unidades',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '721,90',
+            discount: 14,
+            badge: null,
+            shipping: null,
+            status: { type: 'popular', text: 'POPULAR' },
+            link: 'produto/04',
+            clicks: 60
+          },
+          {
+            id: 'flash_5',
+            title: 'Pneus 4 Unidades',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '1.515,90',
+            discount: 11,
+            badge: null,
+            shipping: null,
+            status: null,
+            link: 'produto/05',
+            clicks: 45
+          },
+          {
+            id: 'flash_6',
+            title: 'Motos e Amortecedores',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '630,90',
+            discount: 27,
+            badge: null,
+            shipping: null,
+            status: null,
+            link: 'produto/06',
+            clicks: 30
+          },
+          {
+            id: 'flash_7',
+            title: 'Smartphone Samsung Galaxy',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '899,90',
+            discount: 22,
+            badge: null,
+            shipping: null,
+            status: { type: 'sold', text: '89 ITENS VENDIDOS' },
+            link: 'produto/07',
+            clicks: 120
+          },
+          {
+            id: 'flash_8',
+            title: 'Fone de Ouvido Bluetooth',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '89,90',
+            discount: 45,
+            badge: null,
+            shipping: null,
+            status: { type: 'popular', text: 'POPULAR' },
+            link: 'produto/08',
+            clicks: 95
+          },
+          {
+            id: 'flash_9',
+            title: 'Câmera de Segurança WiFi',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '159,90',
+            discount: 18,
+            badge: null,
+            shipping: null,
+            status: null,
+            link: 'produto/09',
+            clicks: 25
+          },
+          {
+            id: 'flash_10',
+            title: 'Aspirador de Pó Robô',
+            image: 'https://down-br.img.susercontent.com/file/080cb3cb8a126bfe57681f3af5231541@resize_w900_nl.webp',
+            price: '299,90',
+            discount: 33,
+            badge: null,
+            shipping: null,
+            status: { type: 'sold', text: '67 ITENS VENDIDOS' },
+            link: 'produto/10',
+            clicks: 110
+          }
+        ];
+        console.log(`Cards de exemplo criados: ${flashOffers.length}`);
+        loadMoreFlashOffers();
+        return;
+      }
+      
+      // Converter produtos para formato de flash offers
+      const allFlashOffers = allProducts.map((product, index) => {
+        const productClicks = clicks[product.id] || 0;
+        
+        // Calcular desconto real baseado nos preços
+        let discount = 0;
+        const oldPrice = product.oldPrice || product.price || '0';
+        const currentPrice = product.currentPrice || product.price || '0';
+        
+        if (oldPrice && currentPrice && oldPrice !== currentPrice) {
+          const oldPriceNum = parseFloat(oldPrice.replace(/[^\d,]/g, '').replace(',', '.'));
+          const currentPriceNum = parseFloat(currentPrice.replace(/[^\d,]/g, '').replace(',', '.'));
+          if (oldPriceNum > currentPriceNum && oldPriceNum > 0) {
+            discount = Math.round(((oldPriceNum - currentPriceNum) / oldPriceNum) * 100);
+          }
+        }
+        
+        // Apenas status de vendas e popular, sem limited
+        let status;
+        if (productClicks > 100) {
+          status = { type: 'sold', text: `${productClicks} ITENS VENDIDOS` };
+        } else if (productClicks > 50) {
+          status = { type: 'popular', text: 'POPULAR' };
+        } else {
+          status = null; // Sem status para produtos com poucos cliques
+        }
+
+        return {
+          id: product.id,
+          title: product.title,
+          image: product.image,
+          price: currentPrice,
+          discount: discount,
+          badge: null, // Removido badge oficial
+          shipping: null, // Removido shipping
+          status: status,
+          link: `produto/${product.sequentialId || ''}`,
+          clicks: productClicks
+        };
+      });
+
+      // Ordenar por cliques (mais clicados primeiro)
+      flashOffers = allFlashOffers.sort((a, b) => b.clicks - a.clicks);
+      
+      // Carregar os primeiros cards
+      loadMoreFlashOffers();
+    }
+
+    function loadMoreFlashOffers() {
+      const container = document.getElementById('flash-offers-container');
+      if (!container) {
+        console.error('Container flash-offers-container não encontrado');
+        return;
+      }
+
+      const startIndex = flashOffersLoaded;
+      const cardsToLoad = flashOffersLoaded === 0 ? INITIAL_FLASH_OFFERS : FLASH_OFFERS_PER_LOAD;
+      const endIndex = Math.min(startIndex + cardsToLoad, flashOffers.length);
+      
+      console.log(`Carregando cards: ${startIndex} até ${endIndex} (total: ${flashOffers.length})`);
+      
+      for (let i = startIndex; i < endIndex; i++) {
+        const offer = flashOffers[i];
+        const cardHTML = createFlashOfferCard(offer);
+        container.insertAdjacentHTML('beforeend', cardHTML);
+      }
+      
+      flashOffersLoaded = endIndex;
+      
+      // Atualizar visibilidade dos botões
+      setTimeout(() => {
+        const prevBtn = document.getElementById('flash-carousel-prev');
+        const nextBtn = document.getElementById('flash-carousel-next');
+        
+        if (prevBtn) {
+          prevBtn.style.display = container.scrollLeft <= 0 ? 'none' : 'flex';
+        }
+        if (nextBtn) {
+          const maxScroll = container.scrollWidth - container.clientWidth;
+          nextBtn.style.display = container.scrollLeft >= maxScroll ? 'none' : 'flex';
+        }
+      }, 100);
+    }
+
+    function initFlashOffersCarousel() {
+      const container = document.getElementById('flash-offers-container');
+      const nextBtn = document.getElementById('flash-carousel-next');
+      const prevBtn = document.getElementById('flash-carousel-prev');
+      
+      // Variáveis para touch
+      let isDragging = false;
+      let startPos = 0;
+      let currentTranslate = 0;
+      let prevTranslate = 0;
+      
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          container.scrollBy({
+            left: 300,
+            behavior: 'smooth'
+          });
+          
+          // Carregar mais cards se necessário
+          setTimeout(() => {
+            const maxScroll = container.scrollWidth - container.clientWidth;
+            if (container.scrollLeft >= maxScroll - 100 && flashOffersLoaded < flashOffers.length) {
+              loadMoreFlashOffers();
+            }
+          }, 300);
+        });
+      }
+      
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          container.scrollBy({
+            left: -300,
+            behavior: 'smooth'
+          });
+        });
+      }
+      
+      // Touch events para dispositivos móveis
+      function touchStart(e) {
+        isDragging = true;
+        startPos = e.type === 'mousedown' ? e.clientX : e.touches[0].clientX;
+        prevTranslate = container.scrollLeft;
+        container.style.cursor = 'grabbing';
+        container.style.userSelect = 'none';
+      }
+      
+      function touchMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        const currentPosition = e.type === 'mousemove' ? e.clientX : e.touches[0].clientX;
+        const diff = currentPosition - startPos;
+        container.scrollLeft = prevTranslate - diff;
+      }
+      
+      function touchEnd() {
+        isDragging = false;
+        container.style.cursor = 'grab';
+        container.style.userSelect = 'auto';
+        
+        // Carregar mais cards se necessário
+        const maxScroll = container.scrollWidth - container.clientWidth;
+        if (container.scrollLeft >= maxScroll - 100 && flashOffersLoaded < flashOffers.length) {
+          loadMoreFlashOffers();
+        }
+      }
+      
+      // Mouse events
+      container.addEventListener('mousedown', touchStart);
+      container.addEventListener('mousemove', touchMove);
+      container.addEventListener('mouseup', touchEnd);
+      container.addEventListener('mouseleave', touchEnd);
+      
+      // Touch events
+      container.addEventListener('touchstart', touchStart);
+      container.addEventListener('touchmove', touchMove);
+      container.addEventListener('touchend', touchEnd);
+      
+      // Prevenir comportamento padrão de scroll em touch
+      container.addEventListener('touchmove', (e) => {
+        if (isDragging) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+      
+      // Mostrar/ocultar botões baseado na posição do scroll
+      function updateArrowVisibility() {
+        if (prevBtn) {
+          prevBtn.style.display = container.scrollLeft <= 0 ? 'none' : 'flex';
+        }
+        if (nextBtn) {
+          const maxScroll = container.scrollWidth - container.clientWidth;
+          nextBtn.style.display = container.scrollLeft >= maxScroll ? 'none' : 'flex';
+        }
+      }
+      
+      // Atualizar visibilidade dos botões
+      container.addEventListener('scroll', updateArrowVisibility);
+      window.addEventListener('resize', updateArrowVisibility);
+      
+      // Verificação inicial
+      updateArrowVisibility();
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const endOfDay = new Date();
+      endOfDay.setHours(23, 59, 59, 999);
+      
+      const diff = endOfDay - now;
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+      
+      const countdownItems = document.querySelectorAll('.countdown-item');
+      if (countdownItems.length >= 3) {
+        countdownItems[0].textContent = hours.toString().padStart(2, '0');
+        countdownItems[1].textContent = minutes.toString().padStart(2, '0');
+        countdownItems[2].textContent = seconds.toString().padStart(2, '0');
+      }
+    }
+
+    // Inicializar flash offers após carregar produtos
+    function initFlashOffers() {
+      loadFlashOffers();
+      initFlashOffersCarousel();
+    }
+    
+    // Atualizar contador a cada segundo
+    setInterval(updateCountdown, 1000);
+    updateCountdown(); // Primeira execução
+
+
+  </script>
+  <script>
+    // Voltar ao topo
+    (function () {
+      const btn = document.createElement('button');
+      btn.id = 'back-to-top';
+      btn.className = 'back-to-top';
+      btn.setAttribute('aria-label', 'Voltar ao topo');
+      btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>';
+      document.body.appendChild(btn);
+      const toggle = () => {
+        if (window.scrollY > 300) btn.classList.add('visible'); else btn.classList.remove('visible');
+      };
+      window.addEventListener('scroll', toggle, { passive: true });
+      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      toggle();
+    })();
+  </script>
+  <script>
+    // Carrossel principal dinâmico
+    let mainBanners = [];
+    let currentMain = 0;
+    let isAnimating = false;
+
+    function renderMainCarousel(direction = 'right') {
+      const carousel = document.getElementById('main-carousel');
+      const indicators = document.getElementById('carousel-indicators');
+
+      if (!carousel || !mainBanners.length) {
+        carousel.innerHTML = '<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #9ca3af;">Nenhum banner cadastrado</div>';
+        if (indicators) indicators.innerHTML = '';
+        return;
+      }
+
+      // Se já existe uma imagem atual, vamos fazer a transição
+      const currentImg = carousel.querySelector('img.current');
+      if (currentImg && !isAnimating) {
+        isAnimating = true;
+
+        // Adicionar a nova imagem
+        const newLink = document.createElement('a');
+        newLink.href = mainBanners[currentMain].link || '#';
+        newLink.tabIndex = 0;
+
+        const newImg = document.createElement('img');
+        newImg.src = mainBanners[currentMain].imageUrl;
+        newImg.alt = mainBanners[currentMain].title || '';
+
+        // Definir posição inicial baseada na direção
+        if (direction === 'right') {
+          newImg.className = 'next';
+        } else {
+          newImg.className = 'prev';
+        }
+
+        newLink.appendChild(newImg);
+        carousel.appendChild(newLink);
+
+        // Iniciar a transição
+        setTimeout(() => {
+          if (direction === 'right') {
+            currentImg.className = 'sliding-out-left';
+            newImg.className = 'sliding-in-right';
+          } else {
+            currentImg.className = 'sliding-out-right';
+            newImg.className = 'sliding-in-left';
+          }
+
+          // Remover a imagem antiga após a transição
+          setTimeout(() => {
+            if (currentImg.parentNode) {
+              currentImg.parentNode.remove();
+            }
+            newImg.className = 'current';
+            isAnimating = false;
+          }, 800);
+        }, 50);
+      } else if (!currentImg) {
+        // Primeira imagem
+        carousel.innerHTML = `<a href="${mainBanners[currentMain].link || '#'}" tabindex="0"><img src="${mainBanners[currentMain].imageUrl}" alt="${mainBanners[currentMain].title || ''}" class="current" /></a>`;
+      }
+
+      // Indicadores
+      if (indicators) {
+        indicators.innerHTML = mainBanners.map((_, idx) =>
+          `<button type="button" aria-label="Ir para banner ${idx + 1}" class="carousel-indicator ${idx === currentMain ? 'active' : ''}" data-idx="${idx}"></button>`
+        ).join('');
+        Array.from(indicators.children).forEach(btn => {
+          btn.onclick = () => {
+            if (!isAnimating) {
+              currentMain = Number(btn.getAttribute('data-idx'));
+              renderMainCarousel('right'); // Direção padrão para indicadores
+            }
+          };
+        });
+      }
+    }
+
+    function nextMainBanner() {
+      if (!mainBanners.length || isAnimating) return;
+      currentMain = (currentMain + 1) % mainBanners.length;
+      renderMainCarousel('right'); // Desliza da direita para esquerda
+    }
+
+    function prevMainBanner() {
+      if (!mainBanners.length || isAnimating) return;
+      currentMain = (currentMain - 1 + mainBanners.length) % mainBanners.length;
+      renderMainCarousel('left'); // Desliza da esquerda para direita
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      // Verificar se os dados já foram carregados pelo servidor (subdomínio)
+      if (window.banners && window.banners.length > 0) {
+        // Usar dados já carregados pelo servidor
+        mainBanners = window.banners;
+        currentMain = 0;
+        renderMainCarousel('right');
+              } else {
+          // Carregar banners principais via arquivo JSON
+          fetch('banners.json')
+            .then(r => r.json())
+            .then(data => {
+              mainBanners = data;
+              currentMain = 0;
+              renderMainCarousel('right');
+            })
+            .catch(error => {
+              console.log('Banners não carregados:', error);
+              // Mostrar placeholder quando não há banners
+              const carousel = document.getElementById('main-carousel');
+              if (carousel) {
+                carousel.innerHTML = '<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; color: #9ca3af;">Nenhum banner cadastrado</div>';
+              }
+            });
+        }
+
+      // Verificar banners secundários
+      if (window.secondaryBanners && window.secondaryBanners.length > 0) {
+        // Usar dados já carregados pelo servidor
+        const sec1 = document.getElementById('secondary-banner-1');
+        const sec2 = document.getElementById('secondary-banner-2');
+        if (window.secondaryBanners[0]) {
+          sec1.href = window.secondaryBanners[0].link || '#';
+          sec1.querySelector('img').src = window.secondaryBanners[0].imageUrl;
+          sec1.querySelector('img').alt = window.secondaryBanners[0].title || 'Banner menor 1';
+        }
+        if (window.secondaryBanners[1]) {
+          sec2.href = window.secondaryBanners[1].link || '#';
+          sec2.querySelector('img').src = window.secondaryBanners[1].imageUrl;
+          sec2.querySelector('img').alt = window.secondaryBanners[1].title || 'Banner menor 2';
+        }
+              } else {
+          // Carregar banners secundários via arquivo JSON
+          fetch('secondary-banners.json')
+            .then(r => r.json())
+            .then(data => {
+              const sec1 = document.getElementById('secondary-banner-1');
+              const sec2 = document.getElementById('secondary-banner-2');
+              if (data[0]) {
+                sec1.href = data[0].link || '#';
+                sec1.querySelector('img').src = data[0].imageUrl;
+                sec1.querySelector('img').alt = data[0].title || 'Banner menor 1';
+              } else {
+                sec1.href = '#';
+                sec1.querySelector('img').src = '';
+                sec1.querySelector('img').alt = 'Banner menor 1';
+              }
+              if (data[1]) {
+                sec2.href = data[1].link || '#';
+                sec2.querySelector('img').src = data[1].imageUrl;
+                sec2.querySelector('img').alt = data[1].title || 'Banner menor 2';
+              } else {
+                sec2.href = '#';
+                sec2.querySelector('img').src = '';
+                sec2.querySelector('img').alt = 'Banner menor 2';
+              }
+            })
+            .catch(error => {
+              console.log('Banners secundários não carregados:', error);
+              // Manter banners vazios se não conseguir carregar
+              const sec1 = document.getElementById('secondary-banner-1');
+              const sec2 = document.getElementById('secondary-banner-2');
+              if (sec1) {
+                sec1.href = '#';
+                sec1.querySelector('img').src = '';
+                sec1.querySelector('img').alt = 'Banner menor 1';
+              }
+              if (sec2) {
+                sec2.href = '#';
+                sec2.querySelector('img').src = '';
+                sec2.querySelector('img').alt = 'Banner menor 2';
+              }
+            });
+        }
+
+      // Configurar controles do carrossel
+      document.getElementById('carousel-next').onclick = nextMainBanner;
+      document.getElementById('carousel-prev').onclick = prevMainBanner;
+      setInterval(nextMainBanner, 5000);
+      
+      // Carregar produtos e categorias após o DOM estar pronto
+      loadProducts();
+    });
+  </script>
+
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-content">
+      <!-- Seção da marca -->
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <a href="/cadastro.html">Criar Conta</a>
+          <span class="brand-text brand-primary">Ofertas</span>
+          <span class="brand-text brand-secondary">Ninja</span>
+        </div>
+        <p class="footer-description">
+          Descubra as melhores ofertas e promoções em um só lugar.
+          Economize tempo e dinheiro com as ofertas selecionadas pelos nossos especialistas.
+        </p>
+        <div class="footer-social">
+          <a href="#" class="social-link" aria-label="Facebook">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="Instagram">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 6.62 5.367 11.987 11.988 11.987 6.62 0 11.987-5.367 11.987-11.987C24.014 5.367 18.637.001 12.017.001zM8.449 16.988c-1.297 0-2.448-.49-3.323-1.297C4.198 14.895 3.708 13.744 3.708 12.447s.49-2.448 1.297-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323c-.875.807-2.026 1.297-3.323 1.297zm7.718-1.297c-.875.807-2.026 1.297-3.323 1.297s-2.448-.49-3.323-1.297c-.807-.875-1.297-2.026-1.297-3.323s.49-2.448 1.297-3.323c.875-.807 2.026-1.297 3.323-1.297s2.448.49 3.323 1.297c.807.875 1.297 2.026 1.297 3.323s-.49 2.448-1.297 3.323z" />
+            </svg>
+          </a>
+          <a href="#" class="social-link" aria-label="WhatsApp">
+            <svg fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Grid do footer -->
+      <div class="footer-grid">
+        <!-- Seção Produtos -->
+        <div class="footer-section">
+          <h3>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            Produtos
+          </h3>
+          <ul class="footer-links">
+            <li><a href="#ofertas">Ofertas Especiais</a></li>
+            <li><a href="#novidades">Novidades</a></li>
+            <li><a href="#mais-vendidos">Mais Vendidos</a></li>
+            <li><a href="#categorias">Categorias</a></li>
+          </ul>
+        </div>
+
+        <!-- Seção Suporte -->
+        <div class="footer-section">
+          <h3>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192L5.636 18.364M12 2.25a9.75 9.75 0 109.75 9.75A9.75 9.75 0 0012 2.25z" />
+            </svg>
+            Suporte
+          </h3>
+          <ul class="footer-links">
+            <li><a href="#ajuda">Central de Ajuda</a></li>
+            <li><a href="#contato">Fale Conosco</a></li>
+            <li><a href="#faq">Perguntas Frequentes</a></li>
+            <li><a href="#tutorial">Tutoriais</a></li>
+          </ul>
+        </div>
+
+        <!-- Seção Empresa -->
+        <div class="footer-section">
+          <h3>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            Empresa
+          </h3>
+          <ul class="footer-links">
+            <li><a href="#sobre">Sobre Nós</a></li>
+            <li><a href="#missao">Nossa Missão</a></li>
+            <li><a href="#equipe">Nossa Equipe</a></li>
+            <li><a href="#carreira">Carreiras</a></li>
+          </ul>
+        </div>
+
+        <!-- Seção Informações -->
+        <div class="footer-section">
+          <h3>
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            Informações
+          </h3>
+          <ul class="footer-links">
+            <li><a href="#politica-privacidade">Política de Privacidade</a></li>
+            <li><a href="#termos-uso">Termos de Uso</a></li>
+            <li><a href="#cookies">Política de Cookies</a></li>
+            <li><a href="#lgpd">LGPD</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Rodapé inferior -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div class="footer-copyright">
+            © 2024 Ofertas Ninja. Todos os direitos reservados.
+          </div>
+
+          <div class="footer-stats">
+            <div class="stat-item">
+              <span class="stat-number" id="footer-visits">...</span>
+              <span class="stat-label">Visitas</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="footer-products">...</span>
+              <span class="stat-label">Produtos</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number" id="footer-clicks">...</span>
+              <span class="stat-label">Clicks</span>
+            </div>
+          </div>
+
+          <div class="footer-legal">
+            <a href="/auth.html">Criar Conta</a>
+            <a href="#politica-privacidade">Privacidade</a>
+            <a href="#termos-uso">Termos</a>
+            <a href="#cookies">Cookies</a>
+            <a href="#mapa-site">Mapa do Site</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Atualizar estatísticas do footer
+    function updateFooterStats() {
+      // Verificar se os dados já foram carregados pelo servidor
+      if (window.products && window.visits && window.clicks) {
+        // Usar dados já carregados pelo servidor
+        document.getElementById('footer-visits').textContent = window.visits.visits || window.visits.index || 0;
+        document.getElementById('footer-products').textContent = window.products.length || 0;
+        
+        // Calcular total de cliques considerando a nova estrutura
+        let totalClicks = 0;
+        if (window.clicks.total) {
+          totalClicks = window.clicks.total;
+        } else {
+          Object.values(window.clicks).forEach(clicks => {
+            if (typeof clicks === 'number') {
+              totalClicks += clicks;
+            } else if (clicks && typeof clicks === 'object' && clicks.total) {
+              totalClicks += clicks.total;
+            }
+          });
+        }
+        document.getElementById('footer-clicks').textContent = totalClicks;
+      } else {
+        // Carregar dados via API (para usuários não logados)
+        // Visitas
+        fetch('/api/visits-global')
+          .then(r => r.json())
+          .then(data => {
+            document.getElementById('footer-visits').textContent = data.visits || data.index || 0;
+          })
+          .catch(() => {
+            document.getElementById('footer-visits').textContent = '0';
+          });
+
+        // Produtos
+        fetch('products.json')
+          .then(r => r.json())
+          .then(products => {
+            document.getElementById('footer-products').textContent = products.length || 0;
+          })
+          .catch(() => {
+            document.getElementById('footer-products').textContent = '0';
+          });
+
+        // Clicks
+        fetch('clicks.json')
+          .then(r => r.json())
+          .then(data => {
+            // Calcular total de cliques considerando a nova estrutura
+            let totalClicks = 0;
+            if (data.total) {
+              totalClicks = data.total;
+            } else {
+              // Se for a estrutura antiga (números diretos) ou nova (objetos com total)
+              Object.values(data).forEach(clicks => {
+                if (typeof clicks === 'number') {
+                  totalClicks += clicks;
+                } else if (clicks && typeof clicks === 'object' && clicks.total) {
+                  totalClicks += clicks.total;
+                }
+              });
+            }
+            document.getElementById('footer-clicks').textContent = totalClicks;
+          })
+          .catch(() => {
+            document.getElementById('footer-clicks').textContent = '0';
+          });
+      }
+    }
+
+    // Atualizar estatísticas quando a página carregar
+    document.addEventListener('DOMContentLoaded', updateFooterStats);
+    
+    // Registrar visita se for um subdomínio
+    if (window.userId) {
+      fetch('/api/visit-subdomain', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ userId: window.userId })
+      })
+      .then(r => r.json())
+      .then(data => {
+        console.log('Visita registrada:', data);
+      })
+      .catch(error => {
+        console.log('Erro ao registrar visita:', error);
+      });
+    }
+  </script>
+
+  <script>
+    // Debug: Verificar se há erros JavaScript
+    window.addEventListener('error', function(e) {
+      console.error('Erro JavaScript detectado:', e.error);
+      console.error('Arquivo:', e.filename);
+      console.error('Linha:', e.lineno);
+      console.error('Coluna:', e.colno);
+    });
+
+    // Debug: Verificar se o DOM está sendo carregado corretamente
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOM carregado com sucesso');
+      console.log('Elementos encontrados:');
+      console.log('- main-carousel:', !!document.getElementById('main-carousel'));
+      console.log('- category-carousel:', !!document.getElementById('category-carousel'));
+      console.log('- products-list:', !!document.getElementById('products-list'));
+      console.log('- flash-offers-container:', !!document.getElementById('flash-offers-container'));
+      
+      // Verificar se as variáveis window estão disponíveis
+      console.log('Variáveis window:');
+      console.log('- banners:', window.banners);
+      console.log('- products:', window.products);
+      console.log('- categories:', window.categories);
+      console.log('- secondaryBanners:', window.secondaryBanners);
+    });
+
+    // Debug: Verificar se há erros de rede
+    window.addEventListener('unhandledrejection', function(e) {
+      console.error('Promise rejeitada não tratada:', e.reason);
+    });
+  </script>
+</body>
+
+</html>

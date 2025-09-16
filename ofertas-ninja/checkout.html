@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Ninja - Checkout</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .checkout-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+        }
+
+        .checkout-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-summary {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #fbbf24;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #e2e8f0;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #fbbf24;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .plan-details {
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .plan-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 10px;
+        }
+
+        .plan-price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .plan-features {
+            list-style: none;
+        }
+
+        .plan-features li {
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .plan-features li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fbbf24;
+            padding: 20px 0;
+            border-top: 2px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .security-badges {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+
+        .security-badge::before {
+            content: '🔒';
+            font-size: 1.2rem;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .success-message {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #86efac;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            display: none;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid #fbbf24;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .checkout-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Ofertas Ninja</div>
+        </div>
+    </header>
+
+    <div class="checkout-container">
+        <div class="checkout-form">
+            <h2 class="section-title">Informações de Pagamento</h2>
+            
+            <!-- Mensagens de erro/sucesso -->
+            <div id="error-message" class="error-message"></div>
+            <div id="success-message" class="success-message"></div>
+
+            <!-- Loading -->
+            <div id="loading" class="loading">
+                <div class="spinner"></div>
+                <p>Processando pagamento...</p>
+            </div>
+
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="card-name">Nome no Cartão</label>
+                    <input type="text" id="card-name" required placeholder="Nome como aparece no cartão">
+                </div>
+
+                <div class="form-group">
+                    <label for="card-number">Número do Cartão</label>
+                    <input type="text" id="card-number" required placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="card-expiry">Data de Validade</label>
+                        <input type="text" id="card-expiry" required placeholder="MM/AA" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label for="card-cvv">CVV</label>
+                        <input type="text" id="card-cvv" required placeholder="123" maxlength="4">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="payment-method">Método de Pagamento</label>
+                    <select id="payment-method" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="credit">Cartão de Crédito</option>
+                        <option value="pix">PIX</option>
+                        <option value="boleto">Boleto Bancário</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="installments">Parcelas</label>
+                    <select id="installments" required>
+                        <option value="1">1x sem juros</option>
+                        <option value="2">2x sem juros</option>
+                        <option value="3">3x sem juros</option>
+                        <option value="6">6x com juros</option>
+                        <option value="12">12x com juros</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submit-btn">
+                    Finalizar Assinatura
+                </button>
+            </form>
+        </div>
+
+        <div class="order-summary">
+            <h3 class="section-title">Resumo do Pedido</h3>
+            
+            <div class="plan-details">
+                <div class="plan-name" id="plan-name">Plano Básico</div>
+                <div class="plan-price" id="plan-price">R$ 29,90/mês</div>
+                <ul class="plan-features" id="plan-features">
+                    <li>Até 100 produtos</li>
+                    <li>Até 10 banners</li>
+                    <li>Analytics avançados</li>
+                    <li>Relatórios detalhados</li>
+                    <li>Suporte por email</li>
+                    <li>Domínio personalizado</li>
+                </ul>
+            </div>
+
+            <div class="order-item">
+                <span>Assinatura Mensal</span>
+                <span id="monthly-price">R$ 29,90</span>
+            </div>
+
+            <div class="order-item">
+                <span>Taxa de Setup</span>
+                <span>Grátis</span>
+            </div>
+
+            <div class="order-item">
+                <span>Impostos</span>
+                <span id="taxes">R$ 0,00</span>
+            </div>
+
+            <div class="order-total">
+                <span>Total: </span>
+                <span id="total-price">R$ 29,90</span>
+            </div>
+
+            <div class="security-badges">
+                <div class="security-badge">Pagamento Seguro</div>
+                <div class="security-badge">SSL Criptografado</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedPlan = 'basic';
+        let plans = {};
+
+        // Carregar planos
+        async function loadPlans() {
+            try {
+                const response = await fetch('/plans.json');
+                plans = await response.json();
+                updateOrderSummary();
+            } catch (error) {
+                console.error('Erro ao carregar planos:', error);
+            }
+        }
+
+        // Atualizar resumo do pedido
+        function updateOrderSummary() {
+            const plan = plans[selectedPlan];
+            if (!plan) return;
+
+            document.getElementById('plan-name').textContent = plan.name;
+            document.getElementById('plan-price').textContent = `R$ ${plan.price.toFixed(2).replace('.', ',')}/mês`;
+            document.getElementById('monthly-price').textContent = `R$ ${plan.price.toFixed(2).replace('.', ',')}`;
+            
+            // Calcular impostos (exemplo: 5%)
+            const taxes = plan.price * 0.05;
+            document.getElementById('taxes').textContent = `R$ ${taxes.toFixed(2).replace('.', ',')}`;
+            
+            // Calcular total
+            const total = plan.price + taxes;
+            document.getElementById('total-price').textContent = `R$ ${total.toFixed(2).replace('.', ',')}`;
+
+            // Atualizar features
+            const featuresList = document.getElementById('plan-features');
+            featuresList.innerHTML = '';
+            plan.features.forEach(feature => {
+                const li = document.createElement('li');
+                li.textContent = getFeatureName(feature);
+                featuresList.appendChild(li);
+            });
+        }
+
+        // Traduzir features para português
+        function getFeatureName(feature) {
+            const featureNames = {
+                'basic_analytics': 'Analytics básicos',
+                'advanced_analytics': 'Analytics avançados',
+                'reports': 'Relatórios detalhados',
+                'integrations': 'Integrações com APIs',
+                'email_support': 'Suporte por email',
+                'priority_support': 'Suporte prioritário',
+                'custom_domain': 'Domínio personalizado',
+                'white_label': 'White label',
+                'api_access': 'Acesso à API',
+                'dedicated_support': 'Suporte dedicado'
+            };
+            return featureNames[feature] || feature;
+        }
+
+        // Formatar número do cartão
+        document.getElementById('card-number').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            value = value.replace(/(\d{4})(?=\d)/g, '$1 ');
+            e.target.value = value;
+        });
+
+        // Formatar data de validade
+        document.getElementById('card-expiry').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, '');
+            if (value.length >= 2) {
+                value = value.slice(0, 2) + '/' + value.slice(2);
+            }
+            e.target.value = value;
+        });
+
+        // Formatar CVV
+        document.getElementById('card-cvv').addEventListener('input', function(e) {
+            e.target.value = e.target.value.replace(/\D/g, '');
+        });
+
+        // Processar checkout
+        document.getElementById('checkout-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                plan: selectedPlan,
+                cardName: document.getElementById('card-name').value,
+                cardNumber: document.getElementById('card-number').value,
+                cardExpiry: document.getElementById('card-expiry').value,
+                cardCvv: document.getElementById('card-cvv').value,
+                paymentMethod: document.getElementById('payment-method').value,
+                installments: document.getElementById('installments').value
+            };
+
+            if (!validateForm(formData)) {
+                return;
+            }
+
+            showLoading();
+            hideMessages();
+
+            try {
+                // Simular processamento de pagamento
+                await new Promise(resolve => setTimeout(resolve, 2000));
+                
+                // Aqui você integraria com um gateway de pagamento real
+                // Por enquanto, simulamos sucesso
+                showMessage('success', 'Pagamento processado com sucesso! Redirecionando...');
+                
+                // Simular criação de assinatura
+                setTimeout(() => {
+                    window.location.href = '/dashboard.html';
+                }, 2000);
+                
+            } catch (error) {
+                showMessage('error', 'Erro ao processar pagamento. Tente novamente.');
+            } finally {
+                hideLoading();
+            }
+        });
+
+        function validateForm(data) {
+            if (!data.cardName || !data.cardNumber || !data.cardExpiry || !data.cardCvv) {
+                showMessage('error', 'Por favor, preencha todos os campos obrigatórios');
+                return false;
+            }
+
+            if (data.cardNumber.replace(/\s/g, '').length < 13) {
+                showMessage('error', 'Número do cartão inválido');
+                return false;
+            }
+
+            if (!/^\d{2}\/\d{2}$/.test(data.cardExpiry)) {
+                showMessage('error', 'Data de validade inválida');
+                return false;
+            }
+
+            if (data.cardCvv.length < 3) {
+                showMessage('error', 'CVV inválido');
+                return false;
+            }
+
+            return true;
+        }
+
+        function showMessage(type, message) {
+            hideMessages();
+            const element = document.getElementById(`${type}-message`);
+            element.textContent = message;
+            element.style.display = 'block';
+        }
+
+        function hideMessages() {
+            document.getElementById('error-message').style.display = 'none';
+            document.getElementById('success-message').style.display = 'none';
+        }
+
+        function showLoading() {
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('submit-btn').disabled = true;
+        }
+
+        function hideLoading() {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('submit-btn').disabled = false;
+        }
+
+        // Obter plano da URL
+        function getPlanFromURL() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const plan = urlParams.get('plan');
+            if (plan && plans[plan]) {
+                selectedPlan = plan;
+                updateOrderSummary();
+            }
+        }
+
+        // Inicializar
+        window.addEventListener('load', () => {
+            loadPlans().then(() => {
+                getPlanFromURL();
+            });
+        });
+    </script>
+</body>
+</html>
+

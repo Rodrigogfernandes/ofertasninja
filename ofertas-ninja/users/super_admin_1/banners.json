@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "imageUrl": "https://cf.shopee.com.br/file/br-11134258-7r98o-mc6noyh5upbb24_xxhdpi",
+    "link": "#",
+    "title": "Promoção 1"
+  },
+  {
+    "id": 2,
+    "imageUrl": "https://cf.shopee.com.br/file/br-11134258-7r98o-mcb25zvf1trf04_xxhdpi",
+    "title": "Promoção 2",
+    "link": "https://cf.shopee.com.br/file/br-11134258-7r98o-mcb25zvf1trf04_xxhdpi"
+  },
+  {
+    "id": "banner_1753141369181",
+    "imageUrl": "https://cf.shopee.com.br/file/br-11134258-7r98o-mc6nsxmietad0e_xxhdpi",
+    "title": "teste",
+    "link": "https://cf.shopee.com.br/file/br-11134258-7r98o-mc6nsxmietad0e_xxhdpi"
+  }
+]

@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Administração - Ofertas Ninja</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .sidebar {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .sidebar .nav-link {
+            color: rgba(255,255,255,0.8);
+            padding: 12px 20px;
+            margin: 4px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: white;
+            background: rgba(255,255,255,0.1);
+            transform: translateX(5px);
+        }
+        .main-content {
+            background: #f8f9fa;
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .stats-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .user-card {
+            border-left: 4px solid #667eea;
+        }
+        .status-active {
+            color: #28a745;
+        }
+        .status-inactive {
+            color: #dc3545;
+        }
+        .status-suspended {
+            color: #ffc107;
+        }
+        .btn-action {
+            padding: 6px 12px;
+            font-size: 0.875rem;
+            border-radius: 6px;
+        }
+        .table th {
+            background: #f8f9fa;
+            border-top: none;
+            font-weight: 600;
+        }
+        .search-box {
+            border-radius: 25px;
+            border: 2px solid #e9ecef;
+            padding: 10px 20px;
+        }
+        .search-box:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-3 col-lg-2 px-0 sidebar">
+                <div class="p-4">
+                    <h4 class="text-white mb-4">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        Admin Panel
+                    </h4>
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#dashboard" data-section="dashboard">
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            Dashboard
+                        </a>
+                        <a class="nav-link" href="#users" data-section="users">
+                            <i class="fas fa-users me-2"></i>
+                            Usuários
+                        </a>
+                        <a class="nav-link" href="#system" data-section="system">
+                            <i class="fas fa-cog me-2"></i>
+                            Sistema
+                        </a>
+                        <a class="nav-link" href="#subdomains" data-section="subdomains">
+                            <i class="fas fa-globe me-2"></i>
+                            Subdomínios
+                        </a>
+                        <a class="nav-link" href="dashboard.html">
+                            <i class="fas fa-arrow-left me-2"></i>
+                            Voltar ao Dashboard
+                        </a>
+                        <a class="nav-link" href="#" onclick="performAdminLogout()">
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                            Sair
+                        </a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-9 col-lg-10 main-content">
+                <div class="p-4">
+                    <!-- Header -->
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div>
+                            <h2 class="mb-1" id="page-title">Dashboard Administrativo</h2>
+                            <p class="text-muted mb-0">Gerencie todos os usuários e configurações do sistema</p>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            <span class="me-3">
+                                <i class="fas fa-user-circle me-1"></i>
+                                <span id="admin-name">Super Admin</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Section -->
+                    <div id="dashboard-section">
+                        <!-- Stats Cards -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="card stats-card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0" id="total-users">0</h3>
+                                                <p class="mb-0">Total de Usuários</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-users fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stats-card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0" id="active-users">0</h3>
+                                                <p class="mb-0">Usuários Ativos</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-user-check fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stats-card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0" id="new-users">0</h3>
+                                                <p class="mb-0">Novos (30 dias)</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-user-plus fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card stats-card">
+                                    <div class="card-body">
+                                        <div class="d-flex justify-content-between">
+                                            <div>
+                                                <h3 class="mb-0" id="suspended-users">0</h3>
+                                                <p class="mb-0">Suspensos</p>
+                                            </div>
+                                            <div class="align-self-center">
+                                                <i class="fas fa-user-slash fa-2x"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Activity -->
+                        <div class="row">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-chart-line me-2"></i>
+                                            Atividade Recente
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="recent-activity">
+                                            <p class="text-muted">Carregando atividade recente...</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            Alertas
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="alerts">
+                                            <p class="text-muted">Nenhum alerta no momento.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Users Section -->
+                    <div id="users-section" style="display: none;">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h5 class="mb-0">
+                                        <i class="fas fa-users me-2"></i>
+                                        Gerenciar Usuários
+                                    </h5>
+                                    <div class="d-flex gap-2">
+                                        <input type="text" class="form-control search-box" id="user-search" placeholder="Buscar usuários...">
+                                        <button class="btn btn-primary" onclick="refreshUsers()">
+                                            <i class="fas fa-sync-alt"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Nome</th>
+                                                <th>Email</th>
+                                                <th>Plano</th>
+                                                <th>Status</th>
+                                                <th>Último Login</th>
+                                                <th>Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="users-table">
+                                            <tr>
+                                                <td colspan="6" class="text-center">
+                                                    <div class="spinner-border text-primary" role="status">
+                                                        <span class="visually-hidden">Carregando...</span>
+                                                    </div>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Section -->
+                    <div id="system-section" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-cog me-2"></i>
+                                            Configurações do Sistema
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="mb-3">
+                                            <label class="form-label">Manutenção</label>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="maintenance-mode">
+                                                <label class="form-check-label" for="maintenance-mode">
+                                                    Modo de Manutenção
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Registros de Log</label>
+                                            <div class="form-check form-switch">
+                                                <input class="form-check-input" type="checkbox" id="debug-mode" checked>
+                                                <label class="form-check-label" for="debug-mode">
+                                                    Modo Debug
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <button class="btn btn-primary" onclick="saveSystemSettings()">
+                                            <i class="fas fa-save me-2"></i>
+                                            Salvar Configurações
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-database me-2"></i>
+                                            Backup do Sistema
+                                        </h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="text-muted mb-3">Crie um backup completo dos dados do sistema.</p>
+                                        <button class="btn btn-success" onclick="createBackup()">
+                                            <i class="fas fa-download me-2"></i>
+                                            Criar Backup
+                                        </button>
+                                        <hr>
+                                        <h6>Últimos Backups</h6>
+                                        <div id="backup-list">
+                                            <p class="text-muted">Nenhum backup encontrado.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subdomains Section -->
+                    <div id="subdomains-section" style="display: none;">
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header d-flex justify-content-between align-items-center">
+                                        <h5 class="mb-0">
+                                            <i class="fas fa-globe me-2"></i>
+                                            Gerenciar Subdomínios
+                                        </h5>
+                                        <div class="d-flex gap-2">
+                                            <input type="text" class="form-control search-box" id="subdomain-search" 
+                                                   placeholder="Buscar subdomínios..." style="width: 300px;">
+                                            <button class="btn btn-primary" onclick="refreshSubdomains()">
+                                                <i class="fas fa-sync-alt"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Subdomínio</th>
+                                                        <th>Usuário</th>
+                                                        <th>Título da Loja</th>
+                                                        <th>Descrição</th>
+                                                        <th>Criado em</th>
+                                                        <th>Status</th>
+                                                        <th>Ações</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody id="subdomains-table-body">
+                                                    <tr>
+                                                        <td colspan="7" class="text-center text-muted">
+                                                            <i class="fas fa-spinner fa-spin me-2"></i>
+                                                            Carregando subdomínios...
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para detalhes do usuário -->
+    <div class="modal fade" id="userModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                                 <div class="modal-header">
+                     <h5 class="modal-title">Detalhes do Usuário e Subdomínio</h5>
+                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                 </div>
+                <div class="modal-body" id="user-modal-body">
+                    <!-- Conteúdo será carregado dinamicamente -->
+                </div>
+                                 <div class="modal-footer">
+                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                     <button type="button" class="btn btn-primary" onclick="saveUserChanges()">
+                         <i class="fas fa-save me-2"></i>
+                         Salvar Usuário e Subdomínio
+                     </button>
+                 </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="logout-utils.js"></script>
+    <script>
+        let currentUser = null;
+        let allUsers = [];
+
+        // Verificar autenticação ao carregar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadDashboard();
+            setupNavigation();
+        });
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            // Verificar se é super admin
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (user.role !== 'super_admin') {
+                alert('Acesso negado. Apenas super administradores podem acessar esta página.');
+                window.location.href = 'dashboard.html';
+                return;
+            }
+
+            currentUser = user;
+            document.getElementById('admin-name').textContent = user.name;
+        }
+
+        function setupNavigation() {
+            const navLinks = document.querySelectorAll('.nav-link[data-section]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remover classe active de todos os links
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    
+                    // Adicionar classe active ao link clicado
+                    this.classList.add('active');
+                    
+                    // Mostrar seção correspondente
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+        }
+
+        function showSection(sectionName) {
+            // Esconder todas as seções
+            document.getElementById('dashboard-section').style.display = 'none';
+            document.getElementById('users-section').style.display = 'none';
+            document.getElementById('system-section').style.display = 'none';
+            document.getElementById('subdomains-section').style.display = 'none';
+            
+            // Mostrar seção selecionada
+            document.getElementById(sectionName + '-section').style.display = 'block';
+            
+            // Atualizar título da página
+            const titles = {
+                dashboard: 'Dashboard Administrativo',
+                users: 'Gerenciar Usuários',
+                system: 'Configurações do Sistema',
+                subdomains: 'Gerenciar Subdomínios'
+            };
+            document.getElementById('page-title').textContent = titles[sectionName];
+            
+            // Carregar dados da seção
+            if (sectionName === 'users') {
+                loadUsers();
+            } else if (sectionName === 'dashboard') {
+                loadDashboard();
+            } else if (sectionName === 'subdomains') {
+                loadSubdomainsSection();
+            }
+        }
+
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/admin/users', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar dados');
+                }
+
+                const users = await response.json();
+                allUsers = users;
+
+                // Calcular estatísticas
+                const totalUsers = users.length;
+                const activeUsers = users.filter(u => u.status === 'active').length;
+                const suspendedUsers = users.filter(u => u.status === 'suspended').length;
+                
+                // Usuários novos (últimos 30 dias)
+                const thirtyDaysAgo = new Date();
+                thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+                const newUsers = users.filter(u => new Date(u.createdAt) > thirtyDaysAgo).length;
+
+                // Atualizar contadores
+                document.getElementById('total-users').textContent = totalUsers;
+                document.getElementById('active-users').textContent = activeUsers;
+                document.getElementById('new-users').textContent = newUsers;
+                document.getElementById('suspended-users').textContent = suspendedUsers;
+
+                // Carregar atividade recente
+                loadRecentActivity(users);
+
+            } catch (error) {
+                console.error('Erro ao carregar dashboard:', error);
+                showAlert('Erro ao carregar dados do dashboard', 'danger');
+            }
+        }
+
+        function loadRecentActivity(users) {
+            const recentActivity = document.getElementById('recent-activity');
+            
+            // Ordenar usuários por último login
+            const recentUsers = users
+                .filter(u => u.lastLogin)
+                .sort((a, b) => new Date(b.lastLogin) - new Date(a.lastLogin))
+                .slice(0, 5);
+
+            if (recentUsers.length === 0) {
+                recentActivity.innerHTML = '<p class="text-muted">Nenhuma atividade recente.</p>';
+                return;
+            }
+
+            const activityHTML = recentUsers.map(user => `
+                <div class="d-flex align-items-center mb-3">
+                    <div class="flex-shrink-0">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                    </div>
+                    <div class="flex-grow-1 ms-3">
+                        <h6 class="mb-0">${user.name}</h6>
+                        <small class="text-muted">Último login: ${new Date(user.lastLogin).toLocaleString('pt-BR')}</small>
+                    </div>
+                    <span class="badge bg-${user.status === 'active' ? 'success' : user.status === 'suspended' ? 'warning' : 'danger'}">${user.status}</span>
+                </div>
+            `).join('');
+
+            recentActivity.innerHTML = activityHTML;
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar usuários');
+                }
+
+                const users = await response.json();
+                allUsers = users;
+                displayUsers(users);
+
+            } catch (error) {
+                console.error('Erro ao carregar usuários:', error);
+                showAlert('Erro ao carregar lista de usuários', 'danger');
+            }
+        }
+
+        function displayUsers(users) {
+            const tbody = document.getElementById('users-table');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">Nenhum usuário encontrado</td></tr>';
+                return;
+            }
+
+            const usersHTML = users.map(user => `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center">
+                            <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 35px; height: 35px;">
+                                <i class="fas fa-user text-white"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-0">${user.name}</h6>
+                                <small class="text-muted">ID: ${user.id}</small>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${user.email}</td>
+                    <td>
+                        <span class="badge bg-${user.plan === 'enterprise' ? 'success' : user.plan === 'premium' ? 'warning' : 'secondary'}">${user.plan}</span>
+                    </td>
+                    <td>
+                        <span class="status-${user.status}">
+                            <i class="fas fa-circle me-1"></i>
+                            ${user.status}
+                        </span>
+                    </td>
+                    <td>${user.lastLogin ? new Date(user.lastLogin).toLocaleString('pt-BR') : 'Nunca'}</td>
+                    <td>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewUser('${user.id}')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="btn btn-sm btn-outline-${user.status === 'active' ? 'warning' : 'success'}" onclick="toggleUserStatus('${user.id}', '${user.status}')">
+                                <i class="fas fa-${user.status === 'active' ? 'pause' : 'play'}"></i>
+                            </button>
+                            ${user.role !== 'super_admin' ? `
+                                <button class="btn btn-sm btn-outline-danger" onclick="deleteUser('${user.id}')">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+
+            tbody.innerHTML = usersHTML;
+        }
+
+        async function viewUser(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) return;
+
+            try {
+                // Buscar informações do subdomínio do usuário
+                const subdomainResponse = await fetch(`/api/admin/users/${userId}/subdomain`, {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                
+                let subdomainData = null;
+                if (subdomainResponse.ok) {
+                    const subdomainResult = await subdomainResponse.json();
+                    subdomainData = subdomainResult.subdomain;
+                }
+
+                const modalBody = document.getElementById('user-modal-body');
+                modalBody.innerHTML = `
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Nome</label>
+                                <input type="text" class="form-control" id="edit-user-name" value="${user.name}">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" id="edit-user-email" value="${user.email}">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Plano</label>
+                                <select class="form-select" id="edit-user-plan">
+                                    <option value="free" ${user.plan === 'free' ? 'selected' : ''}>Free</option>
+                                    <option value="premium" ${user.plan === 'premium' ? 'selected' : ''}>Premium</option>
+                                    <option value="enterprise" ${user.plan === 'enterprise' ? 'selected' : ''}>Enterprise</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-select" id="edit-user-status">
+                                    <option value="active" ${user.status === 'active' ? 'selected' : ''}>Ativo</option>
+                                    <option value="inactive" ${user.status === 'inactive' ? 'selected' : ''}>Inativo</option>
+                                    <option value="suspended" ${user.status === 'suspended' ? 'selected' : ''}>Suspenso</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Criado em</label>
+                                <input type="text" class="form-control" value="${new Date(user.createdAt).toLocaleString('pt-BR')}" readonly>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Último login</label>
+                                <input type="text" class="form-control" value="${user.lastLogin ? new Date(user.lastLogin).toLocaleString('pt-BR') : 'Nunca'}" readonly>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Seção de Subdomínio -->
+                    <hr class="my-4">
+                    <h6 class="mb-3">
+                        <i class="fas fa-globe me-2"></i>
+                        Configurações do Subdomínio
+                        ${subdomainData ? '<span class="badge bg-success ms-2">Ativo</span>' : '<span class="badge bg-secondary ms-2">Não configurado</span>'}
+                    </h6>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Nome do Subdomínio</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control" id="edit-subdomain-name" 
+                                           value="${subdomainData ? subdomainData.name : ''}" 
+                                           placeholder="nome-da-loja"
+                                           oninput="validateSubdomainName(this.value)">
+                                    <span class="input-group-text">.ofertasninja.com</span>
+                                </div>
+                                <small class="form-text text-muted">URL da loja do usuário</small>
+                                <div id="subdomain-validation" class="mt-1"></div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Título da Loja</label>
+                                <input type="text" class="form-control" id="edit-subdomain-title" 
+                                       value="${subdomainData ? subdomainData.storeTitle || '' : ''}" 
+                                       placeholder="Nome da Loja">
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="mb-3">
+                                <label class="form-label">Descrição da Loja</label>
+                                <input type="text" class="form-control" id="edit-subdomain-description" 
+                                       value="${subdomainData ? subdomainData.storeDescription || '' : ''}" 
+                                       placeholder="Descrição da loja">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    ${subdomainData ? `
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Criado em</label>
+                                    <input type="text" class="form-control" value="${new Date(subdomainData.createdAt).toLocaleString('pt-BR')}" readonly>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">Última atualização</label>
+                                    <input type="text" class="form-control" value="${subdomainData.updatedAt ? new Date(subdomainData.updatedAt).toLocaleString('pt-BR') : 'Nunca'}" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <a href="http://localhost:3000/loja/${subdomainData.name}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-external-link-alt me-1"></i>
+                                Visitar Loja
+                            </a>
+                        </div>
+                    ` : `
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Este usuário ainda não possui um subdomínio configurado.
+                        </div>
+                    `}
+                    
+                    <input type="hidden" id="edit-user-id" value="${user.id}">
+                `;
+
+                const modal = new bootstrap.Modal(document.getElementById('userModal'));
+                modal.show();
+                
+            } catch (error) {
+                console.error('Erro ao carregar dados do usuário:', error);
+                showAlert('Erro ao carregar dados do usuário', 'danger');
+            }
+        }
+
+        async function saveUserChanges() {
+            const userId = document.getElementById('edit-user-id').value;
+            const name = document.getElementById('edit-user-name').value;
+            const email = document.getElementById('edit-user-email').value;
+            const plan = document.getElementById('edit-user-plan').value;
+            const status = document.getElementById('edit-user-status').value;
+            
+            // Dados do subdomínio
+            const subdomainName = document.getElementById('edit-subdomain-name').value.trim();
+            const subdomainTitle = document.getElementById('edit-subdomain-title').value.trim();
+            const subdomainDescription = document.getElementById('edit-subdomain-description').value.trim();
+
+            try {
+                // Validar dados do subdomínio
+                if (subdomainName) {
+                    if (subdomainName.length < 3) {
+                        showAlert('O nome do subdomínio deve ter pelo menos 3 caracteres', 'danger');
+                        return;
+                    }
+                    
+                    if (!/^[a-z0-9-]+$/.test(subdomainName)) {
+                        showAlert('O nome do subdomínio deve conter apenas letras minúsculas, números e hífens', 'danger');
+                        return;
+                    }
+                }
+
+                // Atualizar status do usuário
+                const statusResponse = await fetch(`/api/admin/users/${userId}/status`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({ status })
+                });
+
+                if (!statusResponse.ok) {
+                    throw new Error('Erro ao atualizar status do usuário');
+                }
+
+                // Atualizar subdomínio se houver dados
+                if (subdomainName) {
+                    const subdomainResponse = await fetch(`/api/admin/users/${userId}/subdomain`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + localStorage.getItem('token')
+                        },
+                        body: JSON.stringify({
+                            name: subdomainName,
+                            storeTitle: subdomainTitle,
+                            storeDescription: subdomainDescription
+                        })
+                    });
+
+                    if (!subdomainResponse.ok) {
+                        const errorData = await subdomainResponse.json();
+                        throw new Error(errorData.error || 'Erro ao atualizar subdomínio');
+                    }
+                }
+
+                showAlert('Usuário e subdomínio atualizados com sucesso', 'success');
+                bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();
+                loadUsers();
+                loadDashboard();
+                loadSubdomains(); // Recarregar lista de subdomínios
+
+            } catch (error) {
+                console.error('Erro ao salvar alterações:', error);
+                showAlert('Erro ao salvar alterações: ' + error.message, 'danger');
+            }
+        }
+
+        async function toggleUserStatus(userId, currentStatus) {
+            const newStatus = currentStatus === 'active' ? 'suspended' : 'active';
+            
+            try {
+                const response = await fetch(`/api/admin/users/${userId}/status`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: JSON.stringify({ status: newStatus })
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao alterar status');
+                }
+
+                showAlert(`Status do usuário alterado para ${newStatus}`, 'success');
+                loadUsers();
+                loadDashboard();
+
+            } catch (error) {
+                console.error('Erro ao alterar status:', error);
+                showAlert('Erro ao alterar status do usuário', 'danger');
+            }
+        }
+
+        async function deleteUser(userId) {
+            if (!confirm('Tem certeza que deseja deletar este usuário? Esta ação não pode ser desfeita.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/admin/users/${userId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao deletar usuário');
+                }
+
+                showAlert('Usuário deletado com sucesso', 'success');
+                loadUsers();
+                loadDashboard();
+
+            } catch (error) {
+                console.error('Erro ao deletar usuário:', error);
+                showAlert('Erro ao deletar usuário', 'danger');
+            }
+        }
+
+        function refreshUsers() {
+            loadUsers();
+        }
+
+        // Busca de usuários
+        document.getElementById('user-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredUsers = allUsers.filter(user => 
+                user.name.toLowerCase().includes(searchTerm) ||
+                user.email.toLowerCase().includes(searchTerm)
+            );
+            displayUsers(filteredUsers);
+        });
+
+        function saveSystemSettings() {
+            const maintenanceMode = document.getElementById('maintenance-mode').checked;
+            const debugMode = document.getElementById('debug-mode').checked;
+            
+            // Aqui você implementaria a lógica para salvar as configurações
+            showAlert('Configurações salvas com sucesso', 'success');
+        }
+
+        function createBackup() {
+            // Aqui você implementaria a lógica para criar backup
+            showAlert('Backup criado com sucesso', 'success');
+        }
+
+        function showAlert(message, type) {
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show position-fixed`;
+            alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            document.body.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                if (alertDiv.parentNode) {
+                    alertDiv.remove();
+                }
+            }, 5000);
+        }
+
+        function logout() {
+            // Limpar todos os dados de autenticação
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authToken');
+            localStorage.clear(); // Limpar todo o localStorage
+            
+            // Limpar sessionStorage também
+            sessionStorage.clear();
+            
+            // Limpar cookies
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            
+            // Forçar limpeza de cache do navegador
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                    }
+                });
+            }
+            
+            // Redirecionar para página de login
+            window.location.href = 'auth.html';
+        }
+
+        // ===== FUNÇÕES DE SUBDOMÍNIO =====
+        
+        let allSubdomains = [];
+
+        async function loadSubdomains() {
+            try {
+                const response = await fetch('/api/admin/subdomains', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao carregar subdomínios');
+                }
+
+                const data = await response.json();
+                allSubdomains = Object.values(data.subdomains);
+                displaySubdomains(allSubdomains);
+
+            } catch (error) {
+                console.error('Erro ao carregar subdomínios:', error);
+                document.getElementById('subdomains-table-body').innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center text-danger">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Erro ao carregar subdomínios
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        function displaySubdomains(subdomains) {
+            const tbody = document.getElementById('subdomains-table-body');
+            
+            if (subdomains.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Nenhum subdomínio encontrado
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tbody.innerHTML = subdomains.map(subdomain => {
+                const createdAt = new Date(subdomain.createdAt).toLocaleDateString('pt-BR');
+                const user = allUsers.find(u => u.id === subdomain.userId);
+                const userName = user ? user.name : 'Usuário não encontrado';
+                
+                return `
+                    <tr>
+                        <td>
+                            <strong>${subdomain.name}</strong>
+                            <br>
+                            <small class="text-muted">${subdomain.name}.ofertasninja.com</small>
+                        </td>
+                        <td>${userName}</td>
+                        <td>${subdomain.storeTitle || '-'}</td>
+                        <td>${subdomain.storeDescription || '-'}</td>
+                        <td>${createdAt}</td>
+                        <td>
+                            <span class="badge bg-success">Ativo</span>
+                        </td>
+                                                 <td>
+                             <div class="btn-group" role="group">
+                                 <a href="http://localhost:3000/loja/${subdomain.name}" target="_blank" 
+                                    class="btn btn-sm btn-outline-primary" title="Visitar loja">
+                                     <i class="fas fa-external-link-alt"></i>
+                                 </a>
+                                 <button class="btn btn-sm btn-outline-danger" 
+                                         onclick="deleteSubdomain('${subdomain.userId}')" title="Deletar subdomínio">
+                                     <i class="fas fa-trash"></i>
+                                 </button>
+                             </div>
+                         </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        async function deleteSubdomain(userId) {
+            if (!confirm('Tem certeza que deseja deletar este subdomínio? Esta ação não pode ser desfeita.')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/subdomain`, {
+                    method: 'DELETE',
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+
+                if (!response.ok) {
+                    throw new Error('Erro ao deletar subdomínio');
+                }
+
+                showAlert('Subdomínio deletado com sucesso', 'success');
+                loadSubdomains();
+
+            } catch (error) {
+                console.error('Erro ao deletar subdomínio:', error);
+                showAlert('Erro ao deletar subdomínio', 'danger');
+            }
+        }
+
+        function refreshSubdomains() {
+            loadSubdomains();
+        }
+
+        // Busca de subdomínios
+        document.getElementById('subdomain-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const filteredSubdomains = allSubdomains.filter(subdomain => 
+                subdomain.name.toLowerCase().includes(searchTerm) ||
+                (subdomain.storeTitle && subdomain.storeTitle.toLowerCase().includes(searchTerm))
+            );
+            displaySubdomains(filteredSubdomains);
+        });
+
+        // Carregar subdomínios quando a seção for ativada
+        function loadSubdomainsSection() {
+            loadSubdomains();
+        }
+
+        // Validar nome do subdomínio em tempo real
+        function validateSubdomainName(name) {
+            const validationDiv = document.getElementById('subdomain-validation');
+            if (!validationDiv) return;
+
+            if (!name || name.length === 0) {
+                validationDiv.innerHTML = '';
+                return;
+            }
+
+            if (name.length < 3) {
+                validationDiv.innerHTML = '<small class="text-warning"><i class="fas fa-exclamation-triangle me-1"></i>Mínimo 3 caracteres</small>';
+                return;
+            }
+
+            if (!/^[a-z0-9-]+$/.test(name)) {
+                validationDiv.innerHTML = '<small class="text-danger"><i class="fas fa-times-circle me-1"></i>Apenas letras minúsculas, números e hífens</small>';
+                return;
+            }
+
+            if (name.startsWith('-') || name.endsWith('-')) {
+                validationDiv.innerHTML = '<small class="text-danger"><i class="fas fa-times-circle me-1"></i>Não pode começar ou terminar com hífen</small>';
+                return;
+            }
+
+            if (name.includes('--')) {
+                validationDiv.innerHTML = '<small class="text-danger"><i class="fas fa-times-circle me-1"></i>Não pode ter hífens consecutivos</small>';
+                return;
+            }
+
+            validationDiv.innerHTML = '<small class="text-success"><i class="fas fa-check-circle me-1"></i>Nome válido</small>';
+        }
+    </script>
+</body>
+</html>

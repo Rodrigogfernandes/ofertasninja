@@ -1,0 +1,3303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Ofertas Ninja</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: rgba(17, 24, 39, 0.75);
+            --border: rgba(148, 163, 184, 0.15);
+            --text: #e5e7eb;
+            --muted: #9ca3af;
+            --accent: #fbbf24;
+        }
+
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: radial-gradient(900px 600px at 10% 0%, rgba(124, 58, 237, 0.12), transparent), radial-gradient(800px 500px at 90% 20%, rgba(55, 48, 163, 0.12), transparent), var(--bg);
+            color: var(--text);
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: linear-gradient(180deg, rgba(17, 24, 39, 0.95), rgba(17, 24, 39, 0.6));
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+        }
+
+        .topbar-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 8px;
+            font-weight: 800;
+        }
+
+        .brand .primary {
+            color: var(--accent);
+        }
+
+        .brand .secondary {
+            color: #fff;
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 16px auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        h1 {
+            margin: 0 0 12px;
+            font-size: 1.5rem;
+            letter-spacing: .3px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            padding: 8px;
+            background: rgba(30, 41, 59, .6);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow-x: auto;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid transparent;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent), #f59e0b);
+            color: #111827;
+        }
+
+        .tab-section {
+            display: none;
+        }
+
+        .tab-section.active {
+            display: block;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .stat {
+            background: rgba(2, 6, 23, 0.4);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+
+        .stat {
+            background: #23284d;
+            border-radius: 10px;
+            padding: 18px 28px;
+            font-size: 1.1rem;
+            text-align: center;
+            flex: 1;
+            margin: 0 10px;
+        }
+
+        .products-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .products-table th,
+        .products-table td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #333;
+            text-align: center;
+        }
+
+        .products-table th {
+            background: #23284d;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            padding: 6px 14px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 2px 3px;
+        }
+
+        .remove-btn {
+            padding: 4px 15px;
+            background: #e53935;
+            color: #fff;
+        }
+
+        .remove-btn:hover {
+            background: #b71c1c;
+        }
+
+        .edit-btn {
+            padding: 4px 24px;
+            background: #2196F3;
+            color: #fff;
+        }
+
+        .edit-btn:hover {
+            background: #0b7dda;
+        }
+
+        .add-form,
+        .edit-form {
+            background: #23284d;
+            border-radius: 10px;
+            padding: 18px 24px;
+            margin-bottom: 24px;
+        }
+
+        .add-form input,
+        .edit-form input {
+            margin: 0 8px 12px 0;
+            padding: 8px;
+            border-radius: 6px;
+            border: none;
+            width: 180px;
+        }
+
+        .add-form button,
+        .edit-form button {
+            padding: 8px 18px;
+            border: none;
+            background: #43a047;
+            color: #fff;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 8px;
+        }
+
+        .add-form button:hover,
+        .edit-form button:hover {
+            background: #1b5e20;
+        }
+
+        .cancel-btn {
+            background: #757575;
+        }
+
+        .cancel-btn:hover {
+            background: #424242;
+        }
+
+        .search-box {
+            display: flex;
+            margin-bottom: 24px;
+        }
+
+        .search-box input {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .edit-form {
+            display: none;
+        }
+
+        .import-export-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 16px;
+            gap: 10px;
+        }
+
+        .import-export-btn {
+            background: #FF9800;
+            color: #fff;
+            margin: 10px 0;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+
+        .import-export-btn:hover {
+            background: #F57C00;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .meio {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .banner-files-section {
+            background: #23284d;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .banner-file-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #444;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .banner-file-preview {
+            width: 80px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .banner-file-info {
+            flex: 1;
+        }
+
+        .banner-file-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .banner-file-details {
+            font-size: 12px;
+            color: #ccc;
+        }
+
+        .banner-file-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .use-as-banner-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .use-as-banner-btn:hover {
+            background: #218838;
+        }
+
+        .delete-file-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .delete-file-btn:hover {
+            background: #c82333;
+        }
+
+        .upload-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            margin-bottom: 20px;
+        }
+
+        .upload-section input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #666;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .upload-section input[type="file"]:hover {
+            border-color: #4CAF50;
+        }
+
+        .url-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            margin-bottom: 20px;
+        }
+
+        .url-section input[type="url"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #666;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .url-section input[type="url"]:focus {
+            outline: none;
+            border-color: #2196F3;
+            box-shadow: 0 0 5px rgba(33, 150, 243, 0.3);
+        }
+
+        .url-section input[type="url"]::placeholder {
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 16px 12px;
+                margin: 5px;
+            }
+
+            .stats {
+                flex-direction: column;
+            }
+
+            .stat {
+                margin: 5px 0;
+            }
+
+            .add-form input,
+            .edit-form input {
+                width: 100%;
+                margin: 0 0 12px 0;
+            }
+
+            .products-table {
+                display: block;
+                overflow-x: auto;
+            }
+
+            .import-export-container {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .import-export-btn {
+                margin-bottom: 8px;
+            }
+        }
+    </style>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+</head>
+
+<body>
+    <div class="topbar">
+        <div class="topbar-inner">
+            <div class="brand"><span class="primary">Ofertas</span><span class="secondary">Ninja - Dashboard</span>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <button class="admin-btn" id="admin-btn" style="display: none; background: linear-gradient(135deg, #8b5cf6, #7c3aed); color: #fff; border: none; padding: 8px 14px; border-radius: 999px; font-weight: 700; cursor: pointer;">
+                    <i class="fas fa-shield-alt" style="margin-right: 5px;"></i>Admin
+                </button>
+                <button class="logout-btn" id="logout-btn">Sair</button>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Gerenciamento</h1>
+        <div id="dashboard-content" style="display: none;">
+            <div class="tabs" role="tablist">
+                <button class="tab-btn active" data-tab="overview" role="tab" aria-selected="true">Visão Geral</button>
+                <button class="tab-btn" data-tab="products" role="tab">Produtos</button>
+                <button class="tab-btn" data-tab="banners" role="tab">Banners</button>
+                <button class="tab-btn" data-tab="secondary" role="tab">Banners Secundários</button>
+                <button class="tab-btn" data-tab="categories" role="tab">Categorias</button>
+                <button class="tab-btn" data-tab="files" role="tab">Arquivos</button>
+                <button class="tab-btn" data-tab="subdomain" role="tab">Subdomínio</button>
+                <button class="tab-btn" data-tab="plans" role="tab">Planos</button>
+
+            </div>
+            <section class="tab-section active" id="tab-overview">
+                <!-- Filtros de Data -->
+                <div class="date-filters"
+                    style="margin-bottom: 20px; padding: 16px; background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px;">
+                    <h3 style="margin: 0 0 12px; color: var(--accent);">Filtros de Período</h3>
+                    <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+                        <div>
+                            <label style="display: block; margin-bottom: 4px; font-size: 0.9rem;">Data Inicial:</label>
+                            <input type="date" id="start-date"
+                                style="padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.8); color: var(--text);">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 4px; font-size: 0.9rem;">Data Final:</label>
+                            <input type="date" id="end-date"
+                                style="padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.8); color: var(--text);">
+                        </div>
+                        <div style="display: flex; gap: 8px; align-items: end;">
+                            <button onclick="applyDateFilter()"
+                                style="padding: 8px 16px; background: var(--accent); color: #000; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">Aplicar
+                                Filtro</button>
+                            <button onclick="resetDateFilter()"
+                                style="padding: 8px 16px; background: #6b7280; color: #fff; border: none; border-radius: 6px; cursor: pointer;">Limpar</button>
+                        </div>
+                        <div style="display: flex; gap: 4px; align-items: end;">
+                            <button onclick="setQuickFilter('today')"
+                                style="padding: 6px 12px; background: #374151; color: var(--text); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Hoje</button>
+                            <button onclick="setQuickFilter('week')"
+                                style="padding: 6px 12px; background: #374151; color: var(--text); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Última
+                                Semana</button>
+                            <button onclick="setQuickFilter('month')"
+                                style="padding: 6px 12px; background: #374151; color: var(--text); border: 1px solid var(--border); border-radius: 4px; cursor: pointer; font-size: 0.8rem;">Último
+                                Mês</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Estatísticas Principais -->
+                <div class="stats-grid"
+                    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px;">
+                    <div class="stat-card"
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div
+                                style="width: 40px; height: 40px; background: linear-gradient(135deg, #3b82f6, #1d4ed8); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; color: var(--muted);">Visitas na Index</div>
+                                <div id="visit-count"
+                                    style="font-size: 1.5rem; font-weight: bold; color: var(--accent);">...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card"
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div
+                                style="width: 40px; height: 40px; background: linear-gradient(135deg, #10b981, #059669); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M13 2.05v3.03c3.39.49 6 3.39 6 6.92 0 .9-.18 1.75-.5 2.54l2.6 1.53c.56-1.24.9-2.62.9-4.07 0-5.18-3.95-9.45-9-9.95zM12 19c-3.87 0-7-3.13-7-7 0-3.53 2.61-6.43 6-6.92V2.05c-5.05.5-9 4.76-9 9.95 0 5.52 4.47 10 9.99 10 3.31 0 6.24-1.61 8.06-4.09l-2.6-1.53C16.17 17.98 14.21 19 12 19z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; color: var(--muted);">Total de Cliques</div>
+                                <div id="click-count"
+                                    style="font-size: 1.5rem; font-weight: bold; color: var(--accent);">...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card"
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div
+                                style="width: 40px; height: 40px; background: linear-gradient(135deg, #f59e0b, #d97706); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; color: var(--muted);">Produtos Ativos</div>
+                                <div id="product-count"
+                                    style="font-size: 1.5rem; font-weight: bold; color: var(--accent);">...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card"
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div
+                                style="width: 40px; height: 40px; background: linear-gradient(135deg, #ef4444, #dc2626); border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div style="font-size: 0.9rem; color: var(--muted);">Taxa de Conversão</div>
+                                <div id="conversion-rate"
+                                    style="font-size: 1.5rem; font-weight: bold; color: var(--accent);">...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gráficos -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                    <div
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <h3 style="margin: 0 0 12px; color: var(--accent);">Top 10 Produtos Mais Clicados</h3>
+                        <canvas id="chartTopClicks" height="370"></canvas>
+                    </div>
+                    <div
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <h3 style="margin: 0 0 12px; color: var(--accent);">Distribuição de Cliques</h3>
+                        <canvas id="chartClicksDist" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Tabela Top 10 Produtos -->
+                <div
+                    style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                    <h3 style="margin: 0 0 16px; color: var(--accent);">Top 10 Produtos Mais Clicados</h3>
+                    <div style="overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <thead>
+                                <tr style="border-bottom: 1px solid var(--border);">
+                                    <th style="padding: 12px; text-align: left; color: var(--muted);">Posição</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted);">Produto</th>
+                                    <th style="padding: 12px; text-align: left; color: var(--muted);">Categoria</th>
+                                    <th style="padding: 12px; text-align: center; color: var(--muted);">Cliques</th>
+                                    <th style="padding: 12px; text-align: center; color: var(--muted);">Último Clique
+                                    </th>
+                                    <th style="padding: 12px; text-align: center; color: var(--muted);">Tendência</th>
+                                </tr>
+                            </thead>
+                            <tbody id="top-products-table">
+                                <!-- Produtos serão carregados aqui -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Análise de Performance -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                    <div
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <h3 style="margin: 0 0 12px; color: var(--accent);">Performance por Categoria</h3>
+                        <canvas id="chartCategoryPerformance" height="200"></canvas>
+                    </div>
+                    <div
+                        style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                        <h3 style="margin: 0 0 12px; color: var(--accent);">Evolução de Visitas (Últimos 7 dias)</h3>
+                        <canvas id="chartVisitsEvolution" height="200"></canvas>
+                    </div>
+                </div>
+
+                <!-- Alertas e Recomendações -->
+                <div
+                    style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px;">
+                    <h3 style="margin: 0 0 16px; color: var(--accent);">Alertas e Recomendações</h3>
+                    <div id="alerts-container" style="display: grid; gap: 12px;">
+                        <!-- Alertas serão carregados aqui -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Banner Management Section -->
+            <section class="tab-section" id="tab-banners">
+                <h2 style="margin-top: 10px;">Gerenciar Banners</h2>
+                <table class="products-table" style="margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagem</th>
+                            <th>Título</th>
+                            <th>Link</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="banners-table-body">
+                        <!-- Banners will be loaded here -->
+                    </tbody>
+                </table>
+                <form class="edit-form" id="edit-banner-form" style="display: none;">
+                    <h3>Editar Banner</h3>
+                    <input type="hidden" id="edit-banner-id">
+                    <input type="url" id="edit-banner-image" placeholder="URL da Imagem do Banner" required>
+                    <input type="text" id="edit-banner-title" placeholder="Título do Banner" required>
+                    <input type="url" id="edit-banner-link" placeholder="Link do Banner" required>
+                    <button type="submit">Salvar Banner</button>
+                    <button type="button" class="cancel-btn" onclick="cancelEditBanner()">Cancelar</button>
+                </form>
+            </section>
+
+            <!-- Gerenciar Arquivos de Banner -->
+            <section class="tab-section" id="tab-files">
+                <h2 style="margin-top: 10px;">Gerenciar Arquivos de Banner</h2>
+                <div class="banner-files-section">
+                    <h3>Upload de Nova Imagem</h3>
+                    <div class="upload-section">
+                        <input type="file" id="banner-image-upload" accept="image/*" style="margin-bottom: 10px;">
+                        <img id="banner-image-preview"
+                            style="max-width:100px;display:none;margin:5px 0;border-radius:4px;">
+                        <div style="margin-top: 10px;">
+                            <button class="btn" onclick="uploadBannerImage()" style="background: #4CAF50;">Fazer
+                                Upload</button>
+                            <button class="btn" onclick="clearImagePreview()"
+                                style="background: #757575; margin-left: 10px;">Limpar</button>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Adicionar Banner com URL Externa</h3>
+                    <div class="url-section">
+                        <input type="url" id="external-banner-url"
+                            placeholder="URL da imagem (ex: https://exemplo.com/imagem.jpg)"
+                            style="width: 100%; margin-bottom: 10px;">
+                        <div style="margin-top: 10px;">
+                            <button class="btn" onclick="addExternalBanner()" style="background: #2196F3;">Adicionar
+                                Banner Principal</button>
+                            <button class="btn" onclick="addExternalSecondaryBanner()"
+                                style="background: #FF9800; margin-left: 10px;">Adicionar Banner Secundário</button>
+                            <button class="btn" onclick="clearExternalUrl()"
+                                style="background: #757575; margin-left: 10px;">Limpar</button>
+                        </div>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">Arquivos Salvos na Pasta /banners</h3>
+                    <button class="btn" onclick="loadBannerFiles()">Atualizar Lista</button>
+                    <div id="banner-files-container" style="margin-top: 20px;">
+                        <!-- Arquivos serão carregados aqui -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subdomain Management Section -->
+            <section class="tab-section" id="tab-subdomain">
+                <h2 style="margin-top: 10px;">Configurar Subdomínio</h2>
+                <div style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px; color: var(--accent);">Seu Subdomínio Personalizado</h3>
+                    
+                    <div id="subdomain-status" style="margin-bottom: 20px;">
+                        <div id="subdomain-info" style="display: none;">
+                            <p style="font-size: 1.1rem; margin-bottom: 10px;">
+                                <strong>Seu subdomínio atual:</strong> 
+                                <span id="current-subdomain" style="color: var(--accent); font-weight: bold;"></span>
+                            </p>
+                            <p style="color: var(--muted); margin-bottom: 15px;">
+                                Acesse sua loja em: <a id="subdomain-link" href="#" target="_blank" style="color: var(--accent); text-decoration: underline;">Ver loja</a>
+                            </p>
+                            <button class="btn" style="background: #ef4444; margin-right: 10px;" onclick="deleteSubdomain()">Remover Subdomínio</button>
+                            <button class="btn" style="background: #f59e0b;" onclick="editSubdomain()">Editar Subdomínio</button>
+                        </div>
+                        
+                        <div id="no-subdomain" style="display: none;">
+                            <p style="color: var(--muted); margin-bottom: 15px;">
+                                Você ainda não configurou um subdomínio personalizado. Crie um para ter sua própria URL personalizada.
+                            </p>
+                            <button class="btn" style="background: var(--accent); color: #000;" onclick="showSubdomainForm()">Criar Subdomínio</button>
+                        </div>
+                    </div>
+
+                    <form id="subdomain-form" style="display: none;">
+                        <div style="margin-bottom: 15px;">
+                            <label for="subdomain-name" style="display: block; margin-bottom: 5px; font-weight: 500;">Nome do Subdomínio:</label>
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <input type="text" id="subdomain-name" placeholder="seudominio" 
+                                       style="flex: 1; padding: 10px; border-radius: 6px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.8); color: var(--text);"
+                                       pattern="[a-z0-9-]+" title="Apenas letras minúsculas, números e hífens">
+                                <span style="color: var(--muted);">.ofertasninja.com</span>
+                            </div>
+                            <small style="color: var(--muted); display: block; margin-top: 5px;">
+                                Use apenas letras minúsculas, números e hífens. Ex: minha-loja, loja123, etc.
+                            </small>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="display: block; margin-bottom: 5px; font-weight: 500;">Configurações da Loja:</label>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                                <div>
+                                    <label for="store-title" style="display: block; margin-bottom: 5px; font-size: 0.9rem;">Título da Loja:</label>
+                                    <input type="text" id="store-title" placeholder="Minha Loja" 
+                                           style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.8); color: var(--text);">
+                                </div>
+                                <div>
+                                    <label for="store-description" style="display: block; margin-bottom: 5px; font-size: 0.9rem;">Descrição:</label>
+                                    <input type="text" id="store-description" placeholder="Descrição da sua loja" 
+                                           style="width: 100%; padding: 8px; border-radius: 6px; border: 1px solid var(--border); background: rgba(15, 23, 42, 0.8); color: var(--text);">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; gap: 10px;">
+                            <button type="submit" class="btn" style="background: var(--accent); color: #000;">Salvar Subdomínio</button>
+                            <button type="button" class="btn cancel-btn" onclick="cancelSubdomainForm()">Cancelar</button>
+                        </div>
+                    </form>
+
+                    <div id="subdomain-message" style="margin-top: 15px; padding: 10px; border-radius: 6px; display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Plan Management Section -->
+            <section class="tab-section" id="tab-plans">
+                <h2 style="margin-top: 10px;">Gerenciar Planos</h2>
+                <div
+                    style="background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px; color: var(--accent);">Seu Plano Atual</h3>
+                    <p id="current-plan-display" style="font-size: 1.1rem; margin-bottom: 20px;">Carregando...</p>
+                    <button class="btn" style="background: #2196F3;" onclick="showPlanOptions()">Alterar Plano</button>
+                </div>
+
+                <div id="plan-options"
+                    style="display: none; background: rgba(2,6,23,0.4); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-top: 20px;">
+                    <h3 style="margin-bottom: 15px; color: var(--accent);">Opções de Plano</h3>
+                    <div id="available-plans-list"
+                        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                        <!-- Planos serão carregados aqui via JS -->
+                    </div>
+                    <button class="btn cancel-btn" style="margin-top: 20px;"
+                        onclick="hidePlanOptions()">Cancelar</button>
+                </div>
+            </section>
+
+            <!-- Banner Secundário Management Section -->
+            <section class="tab-section" id="tab-secondary">
+                <h2 style="margin-top: 10px;">Gerenciar Banners Secundários</h2>
+                <table class="products-table" style="margin-top: 10px;">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagem</th>
+                            <th>Link</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="secondary-banners-table-body">
+                        <!-- Banners secundários aqui -->
+                    </tbody>
+                </table>
+                <form class="edit-form" id="edit-secondary-banner-form" style="display: none;">
+                    <h3>Editar Banner Secundário</h3>
+                    <input type="hidden" id="edit-secondary-banner-id">
+                    <input type="url" id="edit-secondary-banner-image" placeholder="URL da Imagem do Banner" required>
+                    <input type="url" id="edit-secondary-banner-link" placeholder="Link do Banner" required>
+                    <button type="submit">Salvar Banner</button>
+                    <button type="button" class="cancel-btn" onclick="cancelEditSecondaryBanner()">Cancelar</button>
+                </form>
+            </section>
+
+            <!-- Categorias -->
+            <section class="tab-section" id="tab-categories">
+                <h2 style="margin:10px 0;">Gerenciar Categorias</h2>
+                <form class="add-form" id="add-category-form"
+                    style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                        <label for="cat-title">Título</label>
+                        <input type="text" id="cat-title" placeholder="Título da categoria">
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                        <label for="cat-icon">URL do ícone (50x50)</label>
+                        <input type="text" id="cat-icon" placeholder="https://... ou /category-icons/... (opcional)">
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                        <label for="cat-file">Upload do ícone</label>
+                        <input type="file" id="cat-file" accept="image/*">
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                        <small>Clique na miniatura para escolher da galeria</small>
+                        <div id="cat-thumb"
+                            style="width:50px;height:50px;border-radius:20px;border:1px solid #e5e7eb;background:#11182711;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;">
+                            <span style="font-size:12px; color:#9ca3af; text-align:center;">Sem ícone</span>
+                        </div>
+                    </div>
+
+                    <div style="display:flex;gap:8px;">
+                        <button type="submit" id="cat-submit-btn" class="btn"
+                            style="background:#43a047;color:#fff;">Adicionar</button>
+                        <button type="button" id="cat-cancel-btn" class="btn cancel-btn"
+                            style="display:none;">Cancelar</button>
+                    </div>
+                </form>
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>Ícone</th>
+                            <th>Título</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categories-table-body"></tbody>
+                </table>
+
+                <!-- Modal de galeria de ícones -->
+                <div id="cat-gallery-modal"
+                    style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:1000;align-items:center;justify-content:center;">
+                    <div
+                        style="background:#0f172a;border:1px solid var(--border);border-radius:12px;max-width:800px;width:90%;max-height:80vh;overflow:auto;padding:14px;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+                            <h3>Escolher ícone</h3>
+                            <button id="cat-gallery-close" class="btn cancel-btn">Fechar</button>
+                        </div>
+                        <div style="margin-bottom:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                            <input type="file" id="cat-gallery-upload" accept="image/*">
+                            <button id="cat-gallery-upload-btn" class="btn edit-btn">Enviar</button>
+                        </div>
+                        <div id="cat-gallery-grid"
+                            style="display:grid;grid-template-columns:repeat(auto-fill, minmax(80px,1fr));gap:10px;">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="tab-section" id="tab-products">
+                <form class="add-form" id="add-product-form">
+                    <h2>Adicionar Produto</h2>
+                    <input type="text" id="prod-title" placeholder="Título" required>
+                    <input type="text" id="prod-desc" placeholder="Descrição" required>
+                    <input type="url" id="prod-link" placeholder="Link de Afiliado" required>
+                    <input type="url" id="prod-image" placeholder="URL da Imagem" required>
+                    <input type="text" id="prod-old-price" placeholder="Preço Antigo (ex: 1.599,90)" required>
+                    <input type="text" id="prod-current-price" placeholder="Preço Atual (ex: 1.299,90)" required>
+                    <select id="prod-category" required></select>
+                    <div id="prod-cat-thumb"
+                        style="width:40px;height:40px;border-radius:14px;border:1px solid #e5e7eb;display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-left:6px;overflow:hidden;">
+                        <span style="font-size:11px;color:#9ca3af;">Icone</span>
+                    </div>
+                    <button type="submit" class="btn" style="background:#43a047;color:#fff;">Adicionar</button>
+                </form>
+
+                <form class="edit-form" id="edit-product-form">
+                    <h2>Editar Produto</h2>
+                    <input type="hidden" id="edit-prod-id">
+                    <input type="text" id="edit-prod-seq-id" placeholder="ID Sequencial (ex: 01)" required>
+                    <input type="text" id="edit-prod-title" placeholder="Título" required>
+                    <input type="text" id="edit-prod-desc" placeholder="Descrição" required>
+                    <input type="url" id="edit-prod-link" placeholder="Link de Afiliado" required>
+                    <input type="url" id="edit-prod-image" placeholder="URL da Imagem" required>
+                    <input type="text" id="edit-prod-old-price" placeholder="Preço Antigo (ex: 1.599,90)" required>
+                    <input type="text" id="edit-prod-current-price" placeholder="Preço Atual (ex: 1.299,90)" required>
+                    <select id="edit-prod-category" required></select>
+                    <div id="edit-prod-cat-thumb"
+                        style="width:40px;height:40px;border-radius:14px;border:1px solid #e5e7eb;display:inline-flex;vertical-align:middle;align-items:center;justify-content:center;margin-left:6px;overflow:hidden;">
+                        <span style="font-size:11px;color:#9ca3af;">Icone</span>
+                    </div>
+                    <button type="submit" class="btn" style="background:#f59e0b;color:#111827;">Salvar</button>
+                    <button type="button" class="btn cancel-btn" onclick="cancelEdit()">Cancelar</button>
+                </form>
+                <div class="meio">
+                    <div class="search-box">
+                        <input type="text" id="dashboard-search" placeholder="Pesquisar produtos...">
+                    </div>
+
+                    <div class="import-export-container">
+                        <button class="import-export-btn" id="export-btn" type="button">Exportar Produtos</button>
+                        <input type="file" id="import-file" class="file-input" accept=".json">
+                        <button class="import-export-btn" id="import-btn" type="button">Importar Produtos</button>
+                    </div>
+                </div>
+
+                <table class="products-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Imagem</th>
+                            <th>Título</th>
+                            <th>Categoria</th>
+                            <th>Preço Antigo</th>
+                            <th>Preço Atual</th>
+                            <th>Cliques</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-table-body">
+                        <!-- Produtos aqui -->
+                    </tbody>
+                </table>
+            </section>
+
+        </div>
+    </div>
+    <script src="logout-utils.js"></script>
+    <script>
+        let products = [];
+        let clicks = {};
+        let isAuthenticated = false;
+        let editingProduct = null;
+        let banners = [];
+        let editingBanner = null;
+        let secondaryBanners = [];
+        let editingSecondaryBanner = null;
+        let categories = [];
+        let editingCategoryIndex = null;
+
+        // --- Alterar Plano ---
+        document.addEventListener('DOMContentLoaded', function() {
+            const formAlterarPlano = document.getElementById('form-alterar-plano');
+            if (formAlterarPlano) {
+                // Preencher select com plano atual
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (user && user.plano) {
+                    document.getElementById('plano').value = user.plano;
+                }
+                formAlterarPlano.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const novoPlano = document.getElementById('plano').value;
+                    if (user) {
+                        user.plano = novoPlano;
+                        localStorage.setItem('user', JSON.stringify(user));
+                        document.getElementById('msg-alterar-plano').textContent = 'Plano alterado com sucesso!';
+                    }
+                });
+            }
+        });
+
+        function loadSecondaryBanners() {
+            fetch('/api/secondary-banners', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+                .then(r => r.json())
+                .then(data => {
+                    secondaryBanners = data;
+                    renderSecondaryBanners();
+                });
+        }
+        // --- Planos: carregar conteúdo de pricing.html e gerenciar seleção ---
+        const PLAN_LABELS = {
+            free: 'Gratuito',
+            basic: 'Básico',
+            professional: 'Profissional',
+            enterprise: 'Enterprise'
+        };
+
+        const PLAN_KEY_ALIASES = {
+            gratuito: 'free',
+            free: 'free',
+            basico: 'basic',
+            básico: 'basic',
+            basic: 'basic',
+            profissional: 'professional',
+            professional: 'professional',
+            profissional: 'professional',
+            enterprise: 'enterprise'
+        };
+
+        function normalizePlanKey(raw) {
+            if (!raw) return null;
+            const k = String(raw).trim().toLowerCase();
+            return PLAN_KEY_ALIASES[k] || k;
+        }
+
+        function updateCurrentPlanDisplay() {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            const el = document.getElementById('current-plan-display');
+            if (!el) return;
+            const raw = user && (user.plano || user.plan || user.plano_key || user.plano_local);
+            const key = normalizePlanKey(raw) || 'free';
+            const label = PLAN_LABELS[key] || (typeof raw === 'string' ? raw : 'Desconhecido');
+            el.textContent = label;
+        }
+
+        function loadPricingIntoPlansContainer() {
+            const container = document.getElementById('available-plans-list');
+            if (!container) return;
+            // Evitar recarregar se já carregado
+            if (container.dataset.loaded === '1') return;
+            fetch('/pricing.html')
+                .then(r => r.text())
+                .then(html => {
+                    try {
+                        const parser = new DOMParser();
+                        const doc = parser.parseFromString(html, 'text/html');
+                        const grid = doc.querySelector('.pricing-grid');
+                        if (!grid) {
+                            container.innerHTML = '<p>Não foi possível carregar os planos.</p>';
+                            return;
+                        }
+                        // Inserir apenas os cards de plano
+                        container.innerHTML = grid.innerHTML;
+
+                        // Melhorar estilo dos cards para o tema do dashboard
+                        const cards = container.querySelectorAll('.pricing-card');
+                        cards.forEach(card => {
+                            card.style.background = 'rgba(2,6,23,0.45)';
+                            card.style.border = '1px solid rgba(148,163,184,0.08)';
+                            card.style.borderRadius = '12px';
+                            card.style.padding = '20px';
+                            card.style.boxShadow = '0 8px 24px rgba(2,6,23,0.6)';
+                            card.style.color = 'var(--text)';
+                            card.style.display = 'flex';
+                            card.style.flexDirection = 'column';
+                            card.style.justifyContent = 'space-between';
+
+                            const planName = card.querySelector('.plan-name');
+                            if (planName) planName.style.color = 'var(--accent)';
+                            const planPrice = card.querySelector('.plan-price');
+                            if (planPrice) planPrice.style.color = 'var(--text)';
+
+                            // Ajustar botões CTA
+                            const cta = card.querySelector('.cta-button');
+                            if (cta) {
+                                cta.style.width = '100%';
+                                cta.style.padding = '12px';
+                                cta.style.borderRadius = '8px';
+                                cta.style.fontWeight = '700';
+                                cta.style.marginTop = '12px';
+                                // destacar primary
+                                if (cta.classList.contains('primary')) {
+                                    cta.style.background = 'linear-gradient(135deg, #fbbf24, #f59e0b)';
+                                    cta.style.color = '#000';
+                                } else {
+                                    cta.style.background = 'transparent';
+                                    cta.style.border = '1px solid rgba(255,255,255,0.08)';
+                                    cta.style.color = '#fff';
+                                }
+                            }
+                        });
+
+                        // Mapear botões para função selectPlan
+                        container.querySelectorAll('button').forEach(btn => {
+                            const onclick = btn.getAttribute('onclick') || '';
+                            const m = onclick.match(/selectPlan\(['\"]?([a-zA-Z0-9_-]+)['\"]?\)/);
+                            if (m) {
+                                const key = m[1];
+                                btn.removeAttribute('onclick');
+                                btn.addEventListener('click', () => selectPlan(key));
+                            }
+                        });
+                        container.dataset.loaded = '1';
+                    } catch (e) {
+                        console.error('Erro ao inserir planos:', e);
+                        container.innerHTML = '<p>Erro ao carregar planos.</p>';
+                    }
+                })
+                .catch(err => {
+                    console.error('Erro ao buscar pricing.html:', err);
+                    container.innerHTML = '<p>Erro ao carregar planos.</p>';
+                });
+        }
+
+        function showPlanOptions() {
+            const el = document.getElementById('plan-options');
+            if (!el) return;
+            el.style.display = 'block';
+            loadPricingIntoPlansContainer();
+        }
+
+        function hidePlanOptions() {
+            const el = document.getElementById('plan-options');
+            if (!el) return;
+            el.style.display = 'none';
+        }
+
+        function selectPlan(key) {
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            if (!user || !user.email) {
+                alert('Faça login para alterar seu plano.');
+                window.location.href = '/auth.html';
+                return;
+            }
+            // normalizar e salvar chave do plano
+            const normalized = normalizePlanKey(key) || key;
+            user.plano = normalized;
+            localStorage.setItem('user', JSON.stringify(user));
+            updateCurrentPlanDisplay();
+            alert('Plano alterado para: ' + (PLAN_LABELS[normalized] || normalized));
+            hidePlanOptions();
+        }
+        function saveSecondaryBanners(button) {
+            let originalText;
+            if (button) {
+                originalText = button.textContent;
+                button.textContent = 'Salvando...';
+                button.disabled = true;
+            }
+            fetch('/api/secondary-banners', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                },
+                body: JSON.stringify(secondaryBanners)
+            })
+                .then(response => {
+                    if (!response.ok) throw new Error('Erro ao salvar banners secundários');
+                    return response.json();
+                })
+                .then(() => {
+                    loadSecondaryBanners();
+                    if (button) {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                })
+                .catch(err => {
+                    console.error('Erro ao salvar banners secundários:', err);
+                    alert('Erro ao salvar banners secundários: ' + err.message);
+                    if (button) {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                });
+        }
+
+        function checkAuth() {
+            const token = localStorage.getItem('token');
+            const user = JSON.parse(localStorage.getItem('user') || '{}');
+            
+            console.log('Verificando autenticação...', { hasToken: !!token, user });
+            
+            if (!token) {
+                console.log('Token não encontrado, redirecionando para login');
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            // Verificar se o token é válido fazendo uma requisição
+            fetch('/api/dashboard', {
+                headers: {
+                    'Authorization': 'Bearer ' + token
+                }
+            })
+            .then(response => {
+                console.log('Resposta da verificação de auth:', response.status);
+                if (response.ok) {
+                    return response.json();
+                } else {
+                    throw new Error('Token inválido');
+                }
+            })
+            .then(data => {
+                console.log('Autenticação válida:', data);
+                isAuthenticated = true;
+                document.getElementById('dashboard-content').style.display = 'block';
+                
+                // Verificar se é super admin para mostrar botão de administração
+                if (user.role === 'super_admin') {
+                    document.getElementById('admin-btn').style.display = 'block';
+                }
+                
+                // Carregar dados do dashboard
+                loadStats();
+                loadProducts();
+                loadBanners();
+                loadCategories();
+            })
+            .catch(error => {
+                console.error('Erro de autenticação:', error);
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = 'auth.html';
+            });
+        }
+
+        function loadStats() {
+            document.getElementById('visit-count').textContent = 'Carregando...';
+            document.getElementById('click-count').textContent = 'Carregando...';
+
+            // Carregar visitas do usuário logado - sem incrementar
+            fetch('/api/visits-get', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            .then(r => r.json())
+            .then(data => {
+                document.getElementById('visit-count').textContent = data.visits || 0;
+                // document.getElementById('visit-count').textContent = data.visits || data.index || 0;
+            })
+            .catch(err => {
+                console.error('Erro ao carregar visitas:', err);
+                document.getElementById('visit-count').textContent = 'Erro';
+            });
+
+            // Carregar cliques do usuário
+            fetch('/api/clicks', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            .then(r => r.json())
+            .then(data => {
+                clicks = data.clicks || {};
+                // Atualizar dashboard com novas funcionalidades
+                updateDashboardStats();
+                updateTopProductsTable();
+                updateCharts();
+                generateAlerts();
+            })
+            .catch(err => {
+                console.error('Erro ao carregar cliques:', err);
+                document.getElementById('click-count').textContent = 'Erro';
+            });
+        }
+
+        // Função para obter cliques de um produto (compatível com estrutura antiga e nova)
+        function getProductClicks(productId) {
+            if (!clicks[productId]) return 0;
+
+            // Nova estrutura: { total: X, daily: {...} }
+            if (clicks[productId].total !== undefined) {
+                return clicks[productId].total;
+            }
+
+            // Estrutura antiga: número direto
+            return clicks[productId];
+        }
+
+        // Função para obter dados diários de cliques (compatível com estrutura antiga e nova)
+        function getProductDailyClicks(productId) {
+            if (!clicks[productId]) return {};
+
+            // Nova estrutura: { total: X, daily: {...} }
+            if (clicks[productId].daily !== undefined) {
+                return clicks[productId].daily;
+            }
+
+            // Estrutura antiga: retorna objeto vazio
+            return {};
+        }
+
+        function updateClickCount() {
+            let total = 0;
+            products.forEach(p => {
+                total += getProductClicks(p.id);
+            });
+
+            document.getElementById('click-count').textContent = total;
+        }
+
+        // Charts
+        // Função antiga de gráficos (mantida para compatibilidade)
+        function drawCharts() {
+            // Esta função não é mais usada, mas mantida para evitar erros
+            console.log('drawCharts chamada - usando updateCharts em seu lugar');
+        }
+
+        // Variáveis globais para filtros de data
+        let currentDateFilter = {
+            startDate: null,
+            endDate: null
+        };
+
+        // Funções para filtros de data
+        function setQuickFilter(type) {
+            const startDateInput = document.getElementById('start-date');
+            const endDateInput = document.getElementById('end-date');
+
+            // Verificar se os elementos existem
+            if (!startDateInput || !endDateInput) {
+                return;
+            }
+
+            const today = new Date();
+            let startDate = new Date();
+
+            switch (type) {
+                case 'today':
+                    startDate = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+                    break;
+                case 'week':
+                    startDate = new Date(today.getTime() - 7 * 24 * 60 * 60 * 1000);
+                    break;
+                case 'month':
+                    startDate = new Date(today.getFullYear(), today.getMonth() - 1, today.getDate());
+                    break;
+            }
+
+            startDateInput.value = startDate.toISOString().split('T')[0];
+            endDateInput.value = today.toISOString().split('T')[0];
+
+            applyDateFilter();
+        }
+
+        // Função para definir filtro padrão (dia vigente)
+        function setDefaultDateFilter() {
+            console.log('setDefaultDateFilter chamada');
+
+            const startDateInput = document.getElementById('start-date');
+            const endDateInput = document.getElementById('end-date');
+
+            console.log('Elementos encontrados:', { startDateInput, endDateInput });
+
+            // Verificar se os elementos existem
+            if (!startDateInput || !endDateInput) {
+                console.log('Elementos não encontrados, tentando novamente em 100ms');
+                // Se não existem, tentar novamente em 100ms
+                setTimeout(setDefaultDateFilter, 100);
+                return;
+            }
+
+            const today = new Date();
+            startDateInput.value = today.toISOString().split('T')[0];
+            endDateInput.value = today.toISOString().split('T')[0];
+            currentDateFilter.startDate = today;
+            currentDateFilter.endDate = today;
+
+            console.log('Filtro padrão definido:', {
+                startDate: startDateInput.value,
+                endDate: endDateInput.value,
+                currentDateFilter
+            });
+
+            // Aplicar filtro automaticamente
+            applyDateFilter();
+        }
+
+        function applyDateFilter() {
+            console.log('applyDateFilter chamada');
+
+            const startDateInput = document.getElementById('start-date');
+            const endDateInput = document.getElementById('end-date');
+
+            // Verificar se os elementos existem
+            if (!startDateInput || !endDateInput) {
+                console.log('Elementos não encontrados em applyDateFilter');
+                return;
+            }
+
+            const startDate = startDateInput.value;
+            const endDate = endDateInput.value;
+
+            console.log('Valores dos filtros:', { startDate, endDate });
+
+            if (startDate && endDate) {
+                currentDateFilter.startDate = new Date(startDate);
+                currentDateFilter.endDate = new Date(endDate);
+                console.log('Filtro aplicado, atualizando dashboard...');
+                updateDashboardStats();
+                updateTopProductsTable();
+                updateCharts();
+            } else {
+                console.log('Datas não preenchidas completamente');
+            }
+        }
+
+        function resetDateFilter() {
+            const startDateInput = document.getElementById('start-date');
+            const endDateInput = document.getElementById('end-date');
+
+            // Verificar se os elementos existem
+            if (!startDateInput || !endDateInput) {
+                return;
+            }
+
+            startDateInput.value = '';
+            endDateInput.value = '';
+            currentDateFilter = { startDate: null, endDate: null };
+            updateDashboardStats();
+            updateTopProductsTable();
+            updateCharts();
+        }
+
+        // Função para atualizar estatísticas do dashboard
+        function updateDashboardStats() {
+            // Carregar dados de visitas do usuário logado
+            fetch('/api/visits-get', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+                .then(r => r.json())
+                .then(data => {
+                    // let visitCount = data.index || 0;
+                    let visitCount = data.visits || 0;
+
+                    // Aplicar filtro de data se configurado
+                    if (currentDateFilter.startDate && currentDateFilter.endDate) {
+                        // Aqui você pode implementar lógica para filtrar por data
+                        // Por enquanto, mostra o total
+                    }
+
+                    document.getElementById('visit-count').textContent = visitCount.toLocaleString();
+
+                    // Calcular total de cliques dos produtos
+                    let totalClicks = 0;
+                    products.forEach(product => {
+                        totalClicks += getProductClicks(product.id);
+                    });
+
+                    // Calcular taxa de conversão
+                    const conversionRate = visitCount > 0 ? ((totalClicks / visitCount) * 100).toFixed(1) : '0';
+
+                    document.getElementById('click-count').textContent = totalClicks.toLocaleString();
+                    document.getElementById('conversion-rate').textContent = conversionRate + '%';
+
+                    // Atualizar contador de produtos
+                    document.getElementById('product-count').textContent = products.length.toLocaleString();
+                })
+                .catch(() => {
+                    document.getElementById('visit-count').textContent = '0';
+                    document.getElementById('click-count').textContent = '0';
+                    document.getElementById('conversion-rate').textContent = '0%';
+                    document.getElementById('product-count').textContent = '0';
+                });
+        }
+
+        // Função para atualizar tabela de top produtos
+        function updateTopProductsTable() {
+            try {
+                const tbody = document.getElementById('top-products-table');
+                if (!tbody) return;
+
+                tbody.innerHTML = '';
+
+                // Ordenar produtos por cliques
+                const sortedProducts = [...products].sort((a, b) => {
+                    const clicksA = getProductClicks(a.id);
+                    const clicksB = getProductClicks(b.id);
+                    return clicksB - clicksA;
+                }).slice(0, 10);
+
+                sortedProducts.forEach((product, index) => {
+                    const tr = document.createElement('tr');
+                    tr.style.borderBottom = '1px solid var(--border)';
+
+                    const position = document.createElement('td');
+                    position.style.padding = '12px';
+                    position.innerHTML = `<span style="display: inline-block; width: 24px; height: 24px; background: ${index < 3 ? '#fbbf24' : '#6b7280'}; color: #000; border-radius: 50%; text-align: center; line-height: 24px; font-weight: bold; font-size: 0.8rem;">${index + 1}</span>`;
+
+                    const productName = document.createElement('td');
+                    productName.style.padding = '12px';
+                    productName.innerHTML = `
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <img src="${product.image}" alt="${product.title}" style="width: 32px; height: 32px; object-fit: cover; border-radius: 4px;">
+                            <div>
+                                <div style="font-weight: 500;">${product.title}</div>
+                                <div style="font-size: 0.8rem; color: var(--muted);">ID: ${product.sequentialId}</div>
+                            </div>
+                        </div>
+                    `;
+
+                    const category = document.createElement('td');
+                    category.style.padding = '12px';
+                    category.textContent = product.category || '-';
+
+                    const clicksCell = document.createElement('td');
+                    clicksCell.style.padding = '12px';
+                    clicksCell.style.textAlign = 'center';
+                    clicksCell.style.fontWeight = 'bold';
+                    clicksCell.style.color = '#fbbf24';
+                    clicksCell.textContent = getProductClicks(product.id).toLocaleString();
+
+                    const lastClick = document.createElement('td');
+                    lastClick.style.padding = '12px';
+                    lastClick.style.textAlign = 'center';
+                    lastClick.style.fontSize = '0.8rem';
+
+                    // Mostrar última data de clique
+                    const dailyClicks = getProductDailyClicks(product.id);
+                    if (Object.keys(dailyClicks).length > 0) {
+                        const dates = Object.keys(dailyClicks).sort().reverse();
+                        if (dates.length > 0) {
+                            const lastDate = new Date(dates[0]);
+                            const today = new Date();
+                            const diffTime = Math.abs(today - lastDate);
+                            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+                            if (diffDays === 0) {
+                                lastClick.textContent = 'Hoje';
+                            } else if (diffDays === 1) {
+                                lastClick.textContent = 'Ontem';
+                            } else {
+                                lastClick.textContent = `${diffDays} dias atrás`;
+                            }
+                        } else {
+                            lastClick.textContent = 'Nunca';
+                        }
+                    } else {
+                        lastClick.textContent = 'Nunca';
+                    }
+
+                    const trend = document.createElement('td');
+                    trend.style.padding = '12px';
+                    trend.style.textAlign = 'center';
+                    trend.innerHTML = '<span style="color: #10b981;">↗ +12%</span>'; // Aqui você pode implementar cálculo de tendência
+
+                    tr.appendChild(position);
+                    tr.appendChild(productName);
+                    tr.appendChild(category);
+                    tr.appendChild(clicksCell);
+                    tr.appendChild(lastClick);
+                    tr.appendChild(trend);
+
+                    tbody.appendChild(tr);
+                });
+            } catch (error) {
+                console.error('Erro ao atualizar tabela de top produtos:', error);
+            }
+        }
+
+        // Função para atualizar gráficos
+        function updateCharts() {
+            try {
+
+
+                // Aguardar um pouco para garantir que Chart.js esteja carregado
+                if (typeof Chart === 'undefined') {
+                    setTimeout(updateCharts, 100);
+                    return;
+                }
+
+                // Verificar se há dados para exibir
+                if (!products || products.length === 0) {
+                    return;
+                }
+
+                if (!clicks || Object.keys(clicks).length === 0) {
+                    return;
+                }
+
+                // Top 10 produtos por cliques
+                const sortedProducts = [...products].sort((a, b) => {
+                    const clicksA = getProductClicks(a.id);
+                    const clicksB = getProductClicks(b.id);
+                    return clicksB - clicksA;
+                }).slice(0, 10);
+
+                const chartTopClicks = document.getElementById('chartTopClicks');
+
+                if (chartTopClicks) {
+                    const ctx = chartTopClicks.getContext('2d');
+                    console.log('Contexto 2D obtido:', ctx);
+
+                    if (window.topClicksChart) {
+                        window.topClicksChart.destroy();
+                    }
+
+                    // Verificar se há dados válidos
+                    const validData = sortedProducts.filter(p => getProductClicks(p.id) > 0);
+                    if (validData.length === 0) {
+                        return;
+                    }
+                    window.topClicksChart = new Chart(ctx, {
+                        type: 'bar',
+                        data: {
+                            labels: validData.map(p => p.title.substring(0, 15) + '...'),
+                            datasets: [{
+                                label: 'Cliques',
+                                data: validData.map(p => getProductClicks(p.id)),
+                                backgroundColor: '#fbbf24',
+                                borderColor: '#f59e0b',
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            aspectRatio: 2,
+                            plugins: {
+                                legend: { display: false }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                    ticks: { color: '#9ca3af' }
+                                },
+                                x: {
+                                    grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                    ticks: { color: '#9ca3af', maxRotation: 45 }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Performance por categoria
+                const categoryStats = {};
+                products.forEach(product => {
+                    const category = product.category || 'Sem Categoria';
+                    if (!categoryStats[category]) {
+                        categoryStats[category] = { clicks: 0, products: 0 };
+                    }
+                    categoryStats[category].clicks += getProductClicks(product.id);
+                    categoryStats[category].products += 1;
+                });
+
+                const chartCategoryPerformance = document.getElementById('chartCategoryPerformance');
+
+                if (chartCategoryPerformance) {
+                    const ctx = chartCategoryPerformance.getContext('2d');
+                    if (window.categoryPerformanceChart) {
+                        window.categoryPerformanceChart.destroy();
+                    }
+
+                    const categories = Object.keys(categoryStats);
+                    const clicksData = categories.map(cat => categoryStats[cat].clicks);
+
+                    // Verificar se há dados válidos para o gráfico de rosca
+                    const validCategories = categories.filter((cat, index) => clicksData[index] > 0);
+                    const validClicksData = clicksData.filter(clicks => clicks > 0);
+
+                    if (validCategories.length === 0) {
+                        return;
+                    }
+                    window.categoryPerformanceChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: validCategories,
+                            datasets: [{
+                                data: validClicksData,
+                                backgroundColor: [
+                                    '#fbbf24', '#10b981', '#3b82f6', '#ef4444', '#8b5cf6',
+                                    '#f59e0b', '#059669', '#1d4ed8', '#dc2626', '#7c3aed'
+                                ]
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            aspectRatio: 1.5,
+                            plugins: {
+                                legend: {
+                                    position: 'bottom',
+                                    labels: { color: '#9ca3af' }
+                                }
+                            }
+                        }
+                    });
+                }
+
+                // Gráfico de Distribuição de Cliques
+                const chartClicksDist = document.getElementById('chartClicksDist');
+                if (chartClicksDist) {
+                    const ctx = chartClicksDist.getContext('2d');
+                    if (window.clicksDistChart) {
+                        window.clicksDistChart.destroy();
+                    }
+
+                    // Criar faixas de cliques
+                    const clickRanges = [
+                        { label: '0 cliques', min: 0, max: 0 },
+                        { label: '1-5 cliques', min: 1, max: 5 },
+                        { label: '6-10 cliques', min: 6, max: 10 },
+                        { label: '11+ cliques', min: 11, max: Infinity }
+                    ];
+
+                    const rangeData = clickRanges.map(range => {
+                        const count = products.filter(p => {
+                            const productClicks = getProductClicks(p.id);
+                            return productClicks >= range.min && productClicks <= range.max;
+                        }).length;
+                        return count;
+                    });
+
+                    const validRanges = clickRanges.filter((_, index) => rangeData[index] > 0);
+                    const validData = rangeData.filter(count => count > 0);
+
+                    if (validData.length > 0) {
+                        window.clicksDistChart = new Chart(ctx, {
+                            type: 'pie',
+                            data: {
+                                labels: validRanges.map(r => r.label),
+                                datasets: [{
+                                    data: validData,
+                                    backgroundColor: [
+                                        '#6b7280', '#10b981', '#f59e0b', '#ef4444'
+                                    ]
+                                }]
+                            },
+                            options: {
+                                responsive: true,
+                                maintainAspectRatio: true,
+                                aspectRatio: 1.5,
+                                plugins: {
+                                    legend: {
+                                        position: 'bottom',
+                                        labels: { color: '#9ca3af' }
+                                    }
+                                }
+                            }
+                        });
+                    }
+                }
+
+                // Gráfico de Evolução de Visitas (Últimos 7 dias)
+                const chartVisitsEvolution = document.getElementById('chartVisitsEvolution');
+                if (chartVisitsEvolution) {
+                    const ctx = chartVisitsEvolution.getContext('2d');
+                    if (window.visitsEvolutionChart) {
+                        window.visitsEvolutionChart.destroy();
+                    }
+
+                    // Gerar dados simulados para os últimos 7 dias
+                    const last7Days = [];
+                    const visitsData = [];
+
+                    for (let i = 6; i >= 0; i--) {
+                        const date = new Date();
+                        date.setDate(date.getDate() - i);
+                        last7Days.push(date.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }));
+
+                        // Simular dados de visitas (você pode implementar lógica real aqui)
+                        const baseVisits = Math.floor(Math.random() * 20) + 10;
+                        visitsData.push(baseVisits);
+                    }
+
+                    window.visitsEvolutionChart = new Chart(ctx, {
+                        type: 'line',
+                        data: {
+                            labels: last7Days,
+                            datasets: [{
+                                label: 'Visitas',
+                                data: visitsData,
+                                borderColor: '#3b82f6',
+                                backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                                borderWidth: 2,
+                                fill: true,
+                                tension: 0.4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: true,
+                            aspectRatio: 2,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                }
+                            },
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                    ticks: { color: '#9ca3af' }
+                                },
+                                x: {
+                                    grid: { color: 'rgba(148, 163, 184, 0.1)' },
+                                    ticks: { color: '#9ca3af' }
+                                }
+                            }
+                        }
+                    });
+                }
+
+
+            } catch (error) {
+                console.error('Erro ao atualizar gráficos:', error);
+                console.error('Stack trace:', error.stack);
+            }
+        }
+
+        // Função para gerar alertas e recomendações
+        function generateAlerts() {
+            try {
+                const alertsContainer = document.getElementById('alerts-container');
+                if (!alertsContainer) return;
+
+                const alerts = [];
+
+                // Verificar produtos sem cliques
+                const productsWithoutClicks = products.filter(p => getProductClicks(p.id) === 0);
+                if (productsWithoutClicks.length > 0) {
+                    alerts.push({
+                        type: 'warning',
+                        title: 'Produtos sem Engajamento',
+                        message: `${productsWithoutClicks.length} produtos não receberam cliques. Considere revisar preços ou descrições.`
+                    });
+                }
+
+                // Verificar produtos com muitos cliques
+                const topProducts = products.filter(p => getProductClicks(p.id) > 50);
+                if (topProducts.length > 0) {
+                    alerts.push({
+                        type: 'success',
+                        title: 'Produtos de Alto Desempenho',
+                        message: `${topProducts.length} produtos estão com excelente engajamento. Considere destacá-los.`
+                    });
+                }
+
+                // Verificar se há produtos sem preços
+                const productsWithoutPrices = products.filter(p => !p.currentPrice && !p.price);
+                if (productsWithoutPrices.length > 0) {
+                    alerts.push({
+                        type: 'error',
+                        title: 'Produtos sem Preços',
+                        message: `${productsWithoutPrices.length} produtos não possuem preços definidos.`
+                    });
+                }
+
+                // Verificar produtos com baixo desempenho recente
+                const today = new Date().toISOString().split('T')[0];
+                const productsLowRecent = products.filter(p => {
+                    const dailyClicks = getProductDailyClicks(p.id);
+                    const recentClicks = dailyClicks[today] || 0;
+                    return recentClicks === 0;
+                });
+
+                if (productsLowRecent.length > 0) {
+                    alerts.push({
+                        type: 'info',
+                        title: 'Produtos sem Cliques Hoje',
+                        message: `${productsLowRecent.length} produtos não receberam cliques hoje. Considere promovê-los.`
+                    });
+                }
+
+                // Renderizar alertas
+                alertsContainer.innerHTML = alerts.map(alert => `
+                    <div style="padding: 12px; border-radius: 8px; border-left: 4px solid ${alert.type === 'success' ? '#10b981' :
+                        alert.type === 'warning' ? '#f59e0b' :
+                            alert.type === 'error' ? '#ef4444' : '#3b82f6'
+                    }; background: rgba(2,6,23,0.4);">
+                        <div style="font-weight: 500; margin-bottom: 4px;">${alert.title}</div>
+                        <div style="font-size: 0.9rem; color: var(--muted);">${alert.message}</div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('Erro ao gerar alertas:', error);
+            }
+        }
+
+        function loadProducts() {
+            fetch('/api/products', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            }).then(r => r.json()).then(data => {
+                // Garantir que todos os produtos tenham sequentialId e categoria
+                products = data.map((prod, index) => {
+                    if (!prod.sequentialId) {
+                        prod.sequentialId = String(index + 1).padStart(2, '0');
+                    }
+                    if (!prod.category) {
+                        // Definir categoria padrão baseada no título ou descrição
+                        const title = prod.title.toLowerCase();
+                        if (title.includes('tv') || title.includes('eletrônico')) {
+                            prod.category = 'Eletrônicos';
+                        } else if (title.includes('bolsa') || title.includes('moda')) {
+                            prod.category = 'Moda';
+                        } else if (title.includes('acessório')) {
+                            prod.category = 'Acessórios';
+                        } else {
+                            prod.category = 'Geral';
+                        }
+                    }
+                    return prod;
+                });
+                document.getElementById('product-count').textContent = products.length;
+                renderProducts(products);
+
+                // Carregar dados de cliques e visitas
+                loadStats();
+            });
+        }
+
+        function renderProducts(productsToRender = products) {
+            const tbody = document.getElementById('products-table-body');
+            tbody.innerHTML = '';
+            const reversedProducts = [...productsToRender].reverse();
+            reversedProducts.forEach(prod => {
+                const tr = document.createElement('tr');
+
+                const tdId = document.createElement('td');
+                tdId.textContent = prod.sequentialId || '';
+
+                const tdImg = document.createElement('td');
+                const img = document.createElement('img');
+                img.src = prod.image;
+                img.alt = 'img';
+                img.style = 'width:60px;height:60px;object-fit:contain;';
+                tdImg.appendChild(img);
+
+                const tdTitle = document.createElement('td');
+                tdTitle.textContent = prod.title;
+
+                const tdCat = document.createElement('td');
+                tdCat.textContent = prod.category || '-';
+
+                const tdOldPrice = document.createElement('td');
+                tdOldPrice.textContent = prod.oldPrice ? `R$ ${prod.oldPrice}` : '-';
+                tdOldPrice.style.textDecoration = 'line-through';
+                tdOldPrice.style.color = '#6b7280';
+
+                const tdCurrentPrice = document.createElement('td');
+                tdCurrentPrice.textContent = prod.currentPrice || prod.price ? `R$ ${prod.currentPrice || prod.price}` : '-';
+                tdCurrentPrice.style.color = '#dc2626';
+                tdCurrentPrice.style.fontWeight = 'bold';
+
+                const tdClicks = document.createElement('td');
+                tdClicks.textContent = getProductClicks(prod.id);
+
+                const tdActions = document.createElement('td');
+
+                const editBtn = document.createElement('button');
+                editBtn.className = 'btn edit-btn';
+                editBtn.textContent = 'Editar';
+                editBtn.onclick = () => editProduct(prod.id);
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'btn remove-btn';
+                removeBtn.textContent = 'Remover';
+                removeBtn.onclick = () => removeProduct(prod.id);
+
+                tdActions.appendChild(editBtn);
+                tdActions.appendChild(removeBtn);
+
+                tr.appendChild(tdId);
+                tr.appendChild(tdImg);
+                tr.appendChild(tdTitle);
+                tr.appendChild(tdCat);
+                tr.appendChild(tdOldPrice);
+                tr.appendChild(tdCurrentPrice);
+                tr.appendChild(tdClicks);
+                tr.appendChild(tdActions);
+
+                tbody.appendChild(tr);
+            });
+        }
+
+        function searchDashboardProducts() {
+            const q = document.getElementById('dashboard-search').value.toLowerCase();
+            const filtered = products.filter(p =>
+                p.title.toLowerCase().includes(q) ||
+                p.description.toLowerCase().includes(q) ||
+                (p.sequentialId && p.sequentialId.includes(q))
+            );
+            renderProducts(filtered);
+        }
+
+        function editProduct(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            editingProduct = product;
+
+            // Preencher o formulário de edição
+            document.getElementById('edit-prod-id').value = product.id;
+            document.getElementById('edit-prod-seq-id').value = product.sequentialId || '';
+            document.getElementById('edit-prod-title').value = product.title;
+            document.getElementById('edit-prod-desc').value = product.description;
+            document.getElementById('edit-prod-link').value = product.link;
+            document.getElementById('edit-prod-image').value = product.image;
+            document.getElementById('edit-prod-old-price').value = product.oldPrice || '';
+            document.getElementById('edit-prod-current-price').value = product.currentPrice || product.price || '';
+            document.getElementById('edit-prod-category').value = product.category || '';
+            updateProdCategoryThumbs();
+
+            // Mostrar formulário de edição e esconder formulário de adição
+            document.getElementById('edit-product-form').style.display = 'block';
+            document.getElementById('add-product-form').style.display = 'none';
+        }
+
+        function cancelEdit() {
+            editingProduct = null;
+            document.getElementById('edit-product-form').style.display = 'none';
+            document.getElementById('add-product-form').style.display = 'block';
+        }
+
+        document.getElementById('add-product-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const title = document.getElementById('prod-title').value.trim();
+            const description = document.getElementById('prod-desc').value.trim();
+            const link = document.getElementById('prod-link').value.trim();
+            const image = document.getElementById('prod-image').value.trim();
+            const oldPrice = document.getElementById('prod-old-price').value.trim();
+            const currentPrice = document.getElementById('prod-current-price').value.trim();
+            const category = document.getElementById('prod-category').value.trim();
+            if (!title || !description || !link || !image || !oldPrice || !currentPrice || !category) return;
+
+            const id = 'prod_' + Date.now();
+            const sequentialId = String(products.length + 1).padStart(2, '0');
+
+            products.push({ id, sequentialId, title, description, link, image, oldPrice, currentPrice, category });
+            saveProducts(e.target.querySelector('button[type="submit"]'));
+            this.reset();
+            updateProdCategoryThumbs();
+        });
+
+        document.getElementById('edit-product-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-prod-id').value;
+            const sequentialId = document.getElementById('edit-prod-seq-id').value.trim();
+            const title = document.getElementById('edit-prod-title').value.trim();
+            const description = document.getElementById('edit-prod-desc').value.trim();
+            const link = document.getElementById('edit-prod-link').value.trim();
+            const image = document.getElementById('edit-prod-image').value.trim();
+            const oldPrice = document.getElementById('edit-prod-old-price').value.trim();
+            const currentPrice = document.getElementById('edit-prod-current-price').value.trim();
+            const category = document.getElementById('edit-prod-category').value.trim();
+
+            if (!title || !description || !link || !image || !oldPrice || !currentPrice || !sequentialId || !category) return;
+
+            // Atualizar o produto
+            const index = products.findIndex(p => p.id === id);
+            if (index !== -1) {
+                products[index] = { id, sequentialId, title, description, link, image, oldPrice, currentPrice, category };
+                saveProducts(e.target.querySelector('button[type="submit"]'));
+            }
+
+            // Esconder formulário de edição e mostrar formulário de adição
+            cancelEdit();
+            updateProdCategoryThumbs();
+        });
+
+        function removeProduct(id) {
+            if (!confirm('Tem certeza que deseja remover este produto?')) {
+                return;
+            }
+            products = products.filter(p => p.id !== id);
+            saveProducts();
+        }
+
+        function saveProducts(button) {
+            let originalText;
+            if (button) {
+                originalText = button.textContent;
+                button.textContent = 'Salvando...';
+                button.disabled = true;
+            }
+
+            fetch('/api/products', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                },
+                body: JSON.stringify(products)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro ao salvar produtos');
+                    }
+                    return response.json();
+                })
+                .then(() => {
+                    loadProducts();
+                    if (button) {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                })
+                .catch(err => {
+                    console.error('Erro ao salvar produtos:', err);
+                    alert('Erro ao salvar produtos: ' + err.message);
+                    if (button) {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                });
+        }
+
+
+
+        function exportProducts() {
+            // Criar um objeto Blob com os dados dos produtos
+            const dataStr = JSON.stringify(products, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+
+            // Criar um link para download e clicar nele automaticamente
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'produtos_ofertas_ninja.json';
+            document.body.appendChild(a);
+            a.click();
+
+            // Limpar
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+        }
+
+        function importProducts(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const importedProducts = JSON.parse(e.target.result);
+
+                    // Verificar se os dados importados têm o formato correto
+                    if (!Array.isArray(importedProducts)) {
+                        throw new Error('Formato inválido: os dados devem ser um array de produtos');
+                    }
+
+                    // Verificar se cada produto tem os campos necessários
+                    const isValid = importedProducts.every(p =>
+                        p.id && p.title && p.description && p.link && p.image
+                    );
+
+                    if (!isValid) {
+                        throw new Error('Formato inválido: alguns produtos não têm todos os campos necessários');
+                    }
+
+                    // Atualizar produtos e salvar
+                    products = importedProducts;
+                    saveProducts();
+                    alert('Produtos importados com sucesso!');
+                } catch (error) {
+                    alert('Erro ao importar produtos: ' + error.message);
+                }
+
+                // Limpar o input de arquivo
+                document.getElementById('import-file').value = '';
+            };
+
+            reader.readAsText(file);
+        }
+
+        // Adicionar eventos para os botões de importar e exportar
+        document.getElementById('export-btn').addEventListener('click', exportProducts);
+        document.getElementById('import-btn').addEventListener('click', () => {
+            document.getElementById('import-file').click();
+        });
+        document.getElementById('import-file').addEventListener('change', importProducts);
+
+        // Adicionar evento para o campo de pesquisa
+        document.getElementById('dashboard-search').addEventListener('input', searchDashboardProducts);
+
+        function logout() {
+            // Limpar todos os dados de autenticação
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authToken');
+            localStorage.clear(); // Limpar todo o localStorage
+            
+            // Limpar sessionStorage também
+            sessionStorage.clear();
+            
+            // Limpar cookies
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            
+            // Forçar limpeza de cache do navegador
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                    }
+                });
+            }
+            
+            // Limpar variáveis de estado
+            isAuthenticated = false;
+            
+            // Redirecionar para página de login
+            window.location.href = 'auth.html';
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', performDashboardLogout);
+        document.getElementById('admin-btn').addEventListener('click', () => {
+            window.location.href = 'admin.html';
+        });
+
+        // Tabs toggle
+        (function () {
+            const btns = Array.from(document.querySelectorAll('.tab-btn'));
+            const sections = {
+                overview: document.getElementById('tab-overview'),
+                products: document.getElementById('tab-products'),
+                banners: document.getElementById('tab-banners'),
+                secondary: document.getElementById('tab-secondary'),
+                categories: document.getElementById('tab-categories'),
+                files: document.getElementById('tab-files'),
+                subdomain: document.getElementById('tab-subdomain'),
+                plans: document.getElementById('tab-plans')
+            };
+            btns.forEach(b => b.addEventListener('click', () => {
+                btns.forEach(x => x.classList.remove('active'));
+                b.classList.add('active');
+                Object.values(sections).forEach(s => s.classList.remove('active'));
+                const target = b.getAttribute('data-tab');
+                if (sections[target]) sections[target].classList.add('active');
+                
+                // Carregar dados específicos da aba
+                if (target === 'subdomain') {
+                    loadSubdomainTab();
+                }
+            }));
+        })();
+
+        // Categories
+        function loadCategories() {
+            console.log('Carregando categorias...');
+            fetch('/api/categories', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+                .then(r => {
+                    console.log('Resposta da API categorias:', r.status, r.statusText);
+                    return r.json();
+                })
+                .then(data => {
+                    console.log('Categorias carregadas:', data);
+                    categories = data;
+                    renderCategories();
+                })
+                .catch(err => {
+                    console.error('Erro ao carregar categorias:', err);
+                });
+        }
+        function saveCategories(button) {
+            console.log('Salvando categorias:', categories);
+            let t; if (button) { t = button.textContent; button.textContent = 'Salvando...'; button.disabled = true; }
+            fetch('/api/categories', { 
+                method: 'POST', 
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }, 
+                body: JSON.stringify(categories) 
+            })
+                .then(r => {
+                    console.log('Resposta do servidor:', r.status, r.statusText);
+                    if (!r.ok) throw new Error('Erro ao salvar categorias');
+                    return r.json();
+                })
+                .then((data) => {
+                    console.log('Categorias salvas com sucesso:', data);
+                    renderCategories();
+                    if (button) { button.textContent = t; button.disabled = false; }
+                })
+                .catch(err => {
+                    console.error('Erro ao salvar categorias:', err);
+                    alert(err.message);
+                    if (button) { button.textContent = t; button.disabled = false; }
+                });
+        }
+        function renderCategories() {
+            const tbody = document.getElementById('categories-table-body');
+            tbody.innerHTML = '';
+            categories.forEach((c, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                <td>${c.icon && c.icon.trim() ? `<img src="${c.icon}" alt="${c.title}" style="width:50px;height:50px;border-radius:20px;object-fit:cover;border:1px solid #e5e7eb;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div style="width:50px;height:50px;border-radius:20px;border:1px solid #e5e7eb;background:#11182711;display:none;align-items:center;justify-content:center;"><span style="font-size:12px;color:#9ca3af; text-align:center;">Sem ícone</span></div>` : `<div style="width:50px;height:50px;border-radius:20px;border:1px solid #e5e7eb;background:#11182711;display:flex;align-items:center;justify-content:center;"><span style="font-size:12px;color:#9ca3af; text-align:center;">Sem ícone</span></div>`}</td>
+                <td>${c.title}</td>
+                <td>
+                  <button class="btn edit-btn" onclick="editCategory(${idx})">Editar</button>
+                  <button class="btn remove-btn" onclick="removeCategory(${idx})">Remover</button>
+                </td>`;
+                tbody.appendChild(tr);
+            });
+            // atualizar selects de categorias nos formulários de produto
+            const selectAdd = document.getElementById('prod-category');
+            const selectEdit = document.getElementById('edit-prod-category');
+            if (selectAdd) {
+                selectAdd.innerHTML = categories.map(c => `<option value="${c.title}" data-icon="${c.icon}">${c.title}</option>`).join('');
+            }
+            if (selectEdit) {
+                const current = selectEdit.value;
+                selectEdit.innerHTML = categories.map(c => `<option value="${c.title}" data-icon="${c.icon}">${c.title}</option>`).join('');
+                if (current) selectEdit.value = current;
+            }
+            // atualizar miniatura no formulário
+            const thumb = document.getElementById('cat-thumb');
+            const iconUrl = document.getElementById('cat-icon').value;
+            if (thumb) {
+                if (iconUrl && iconUrl.trim()) {
+                    thumb.innerHTML = `<img src="${iconUrl}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style='font-size:12px; text-align:center; color:#9ca3af;display:none;'>Sem ícone</span>`;
+                } else {
+                    thumb.innerHTML = `<span style='font-size:12px; text-align:center; color:#9ca3af;'>Sem ícone</span>`;
+                }
+            }
+            updateProdCategoryThumbs();
+        }
+
+        function updateProdCategoryThumbs() {
+            const addSel = document.getElementById('prod-category');
+            const editSel = document.getElementById('edit-prod-category');
+            const addThumb = document.getElementById('prod-cat-thumb');
+            const editThumb = document.getElementById('edit-prod-cat-thumb');
+            const findIcon = (title) => {
+                const c = categories.find(x => x.title === title);
+                return c ? c.icon : '';
+            };
+            if (addSel && addThumb) {
+                const url = findIcon(addSel.value);
+                addThumb.innerHTML = url && url.trim() ? `<img src="${url}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style='font-size:11px;color:#9ca3af;display:none;'>Sem ícone</span>` : `<span style='font-size:11px;color:#9ca3af;'>Sem ícone</span>`;
+                addSel.onchange = () => {
+                    const u = findIcon(addSel.value);
+                    addThumb.innerHTML = u && u.trim() ? `<img src="${u}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style='font-size:11px;color:#9ca3af;display:none;'>Sem ícone</span>` : `<span style='font-size:11px;color:#9ca3af;'>Sem ícone</span>`;
+                };
+            }
+            if (editSel && editThumb) {
+                const url = findIcon(editSel.value);
+                editThumb.innerHTML = url && url.trim() ? `<img src="${url}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style='font-size:11px;color:#9ca3af;display:none;'>Sem ícone</span>` : `<span style='font-size:11px;color:#9ca3af;'>Sem ícone</span>`;
+                editSel.onchange = () => {
+                    const u = findIcon(editSel.value);
+                    editThumb.innerHTML = u && u.trim() ? `<img src="${u}" style="width:100%;height:100%;object-fit:cover;" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span style='font-size:11px;color:#9ca3af;display:none;'>Sem ícone</span>` : `<span style='font-size:11px;color:#9ca3af;display:none;'>Sem ícone</span>`;
+                };
+            }
+        }
+        function editCategory(index) {
+            const c = categories[index]; if (!c) return;
+            editingCategoryIndex = index;
+            document.getElementById('cat-title').value = c.title;
+            document.getElementById('cat-icon').value = c.icon || '';
+            // Limpar campo de arquivo ao editar
+            document.getElementById('cat-file').value = '';
+            const submitBtn = document.getElementById('cat-submit-btn');
+            const cancelBtn = document.getElementById('cat-cancel-btn');
+            submitBtn.textContent = 'Salvar';
+            cancelBtn.style.display = 'inline-block';
+        }
+        function removeCategory(index) {
+            const cat = categories[index];
+            if (!cat) return;
+            // Bloquear remoção se em uso por produtos
+            const inUse = products.some(p => (p.category || '') === cat.title);
+            if (inUse) { alert('Não é possível remover: categoria está sendo usada por um ou mais produtos.'); return; }
+            if (!confirm('Remover categoria?')) return;
+            categories.splice(index, 1);
+            saveCategories();
+        }
+        document.getElementById('add-category-form').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            console.log('Formulário de categoria enviado');
+
+            const title = document.getElementById('cat-title').value.trim();
+            const icon = document.getElementById('cat-icon').value.trim();
+            const fileInput = document.getElementById('cat-file');
+
+            console.log('Título:', title);
+            console.log('Ícone:', icon);
+            console.log('Arquivo:', fileInput.files[0]);
+
+            let finalIcon = icon;
+
+            // Se há arquivo selecionado, fazer upload
+            if (fileInput && fileInput.files && fileInput.files[0]) {
+                console.log('Fazendo upload do arquivo...');
+                const fd = new FormData();
+                fd.append('image', fileInput.files[0]);
+                try {
+                    const up = await fetch('/api/upload-category', { 
+                        method: 'POST', 
+                        headers: {
+                            'Authorization': 'Bearer ' + localStorage.getItem('token')
+                        },
+                        body: fd 
+                    });
+                    const js = await up.json();
+                    if (js && js.url) {
+                        finalIcon = js.url;
+                        console.log('Upload realizado, URL:', finalIcon);
+                    }
+                } catch (err) {
+                    console.error('Erro no upload:', err);
+                    alert('Erro no upload do ícone: ' + err.message);
+                    return;
+                }
+            }
+
+            if (!title) {
+                alert('Informe um título.');
+                return;
+            }
+
+            console.log('Final icon:', finalIcon);
+            console.log('Categorias antes:', categories);
+
+            const submitBtn = document.getElementById('cat-submit-btn');
+            if (editingCategoryIndex !== null) {
+                // Preservar ícone existente se não houver mudanças
+                const currentCategory = categories[editingCategoryIndex];
+                const iconToUse = finalIcon || currentCategory.icon || '';
+                categories[editingCategoryIndex] = { title, icon: iconToUse };
+                console.log('Editando categoria:', editingCategoryIndex, 'com ícone:', iconToUse);
+                editingCategoryIndex = null;
+                submitBtn.textContent = 'Adicionar';
+                document.getElementById('cat-cancel-btn').style.display = 'none';
+            } else {
+                categories.push({ title, icon: finalIcon || '' });
+                console.log('Adicionando nova categoria com ícone:', finalIcon || '');
+            }
+
+            console.log('Categorias depois:', categories);
+            saveCategories(submitBtn);
+            (document.getElementById('add-category-form')).reset();
+            renderCategories();
+        });
+        document.getElementById('cat-cancel-btn').addEventListener('click', function () {
+            editingCategoryIndex = null;
+            document.getElementById('add-category-form').reset();
+            document.getElementById('cat-submit-btn').textContent = 'Adicionar';
+            this.style.display = 'none';
+            renderCategories();
+        });
+
+        // Abrir galeria ao clicar na miniatura
+        document.getElementById('cat-thumb').addEventListener('click', openCategoryGallery);
+        function openCategoryGallery() {
+            const modal = document.getElementById('cat-gallery-modal');
+            modal.style.display = 'flex';
+            loadCategoryGallery();
+        }
+        document.getElementById('cat-gallery-close').addEventListener('click', () => {
+            document.getElementById('cat-gallery-modal').style.display = 'none';
+        });
+        document.getElementById('cat-gallery-upload-btn').addEventListener('click', async () => {
+            const inp = document.getElementById('cat-gallery-upload');
+            if (!inp.files || !inp.files[0]) return;
+            const fd = new FormData(); fd.append('image', inp.files[0]);
+            try {
+                const up = await fetch('/api/upload-category', { 
+                    method: 'POST', 
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    },
+                    body: fd 
+                });
+                const js = await up.json();
+                if (js.url) { loadCategoryGallery(); }
+            } catch { }
+        });
+        async function loadCategoryGallery() {
+            const grid = document.getElementById('cat-gallery-grid');
+            grid.innerHTML = 'Carregando...';
+            try {
+                const res = await fetch('/api/category-files', {
+                    headers: {
+                        'Authorization': 'Bearer ' + localStorage.getItem('token')
+                    }
+                });
+                const files = await res.json();
+                grid.innerHTML = '';
+                files.forEach(f => {
+                    const cell = document.createElement('div');
+                    cell.style = 'border:1px solid var(--border);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:6px;align-items:center;';
+                    cell.innerHTML = `
+                <img src="${f.url}" style="width:60px;height:60px;border-radius:20px;object-fit:cover;border:1px solid #e5e7eb;cursor:pointer;"/>
+                <div style="display:flex;gap:1px; flex-direction:row;">
+                  <button style="width:20px;height:20px;border-radius:5%;display:flex;align-items:center;justify-content:center;background:#43a047;color:#fff;font-size:15px; padding:15px 15px;" class="btn edit-btn" data-pick>✅</button>
+                  <button style="width:20px;height:20px;border-radius:5%;display:flex;align-items:center;justify-content:center;background:red;color:#fff;font-size:15px; padding:15px 15px" class="btn remove-btn" data-del>🗑️</button>
+                </div>`;
+                    cell.querySelector('[data-pick]').addEventListener('click', () => {
+                        document.getElementById('cat-icon').value = f.url;
+                        document.getElementById('cat-gallery-modal').style.display = 'none';
+                        renderCategories();
+                        // Limpar o campo de arquivo para evitar conflitos
+                        document.getElementById('cat-file').value = '';
+                    });
+                    cell.querySelector('[data-del]').addEventListener('click', async () => {
+                        if (!confirm('Excluir esta imagem?')) return;
+                        try {
+                            const del = await fetch(`/api/category-files/${encodeURIComponent(f.url.split('/').pop())}`, { 
+                            method: 'DELETE',
+                            headers: {
+                                'Authorization': 'Bearer ' + localStorage.getItem('token')
+                            }
+                        });
+                            const j = await del.json();
+                            if (j.ok) loadCategoryGallery();
+                        } catch { }
+                    });
+                    grid.appendChild(cell);
+                });
+            } catch (e) { grid.innerHTML = 'Erro ao carregar'; }
+        }
+
+        // New: Banner Management Functions
+        function loadBanners() {
+            fetch('/api/banners', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+                .then(r => r.json())
+                .then(data => {
+                    banners = data;
+                    renderBanners();
+                })
+                .catch(err => console.error('Erro ao carregar banners:', err));
+        }
+
+        function renderBanners() {
+            const tbody = document.getElementById('banners-table-body');
+            tbody.innerHTML = '';
+            banners.forEach(banner => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${banner.id}</td>
+                    <td><img src="${banner.imageUrl}" alt="${banner.title}" style="width:60px;height:60px;object-fit:contain;"></td>
+                    <td>${banner.title}</td>
+                    <td><a href="${banner.link}" target="_blank">${banner.link.substring(0, 30)}...</a></td>
+                    <td>
+                        <button class="btn edit-btn" onclick="editBanner('${banner.id}')">Editar</button>
+                        <button class="btn remove-btn" onclick="removeBanner('${banner.id}')">Remover</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function saveBanners(button) {
+            let originalText;
+            if (button) {
+                originalText = button.textContent;
+                button.textContent = 'Salvando...';
+                button.disabled = true;
+            }
+
+            fetch('/api/banners', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                },
+                body: JSON.stringify(banners)
+            })
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error('Erro ao salvar banners');
+                    }
+                    return response.json();
+                })
+                .then(() => {
+                    loadBanners();
+                    if (button) {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                })
+                .catch(err => {
+                    console.error('Erro ao salvar banners:', err);
+                    alert('Erro ao salvar banners: ' + err.message);
+                    if (button) {
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                });
+        }
+
+        // Função para limpar preview da imagem
+        function clearImagePreview() {
+            document.getElementById('banner-image-upload').value = '';
+            document.getElementById('banner-image-preview').style.display = 'none';
+        }
+
+        // Função para limpar campo de URL externa
+        function clearExternalUrl() {
+            document.getElementById('external-banner-url').value = '';
+        }
+
+        // Função para adicionar banner principal com URL externa
+        function addExternalBanner() {
+            const imageUrl = document.getElementById('external-banner-url').value.trim();
+
+            if (!imageUrl) {
+                alert('Por favor, insira a URL da imagem');
+                return;
+            }
+
+            if (!isValidURL(imageUrl)) {
+                alert('Por favor, insira uma URL válida');
+                return;
+            }
+
+            const title = prompt('Digite o título do banner:');
+            if (!title) return;
+
+            const link = prompt('Digite o link do banner (ou deixe vazio para #):') || '#';
+
+            const newBanner = {
+                id: 'banner_' + Date.now(),
+                imageUrl: imageUrl,
+                title: title,
+                link: link
+            };
+
+            banners.push(newBanner);
+            saveBanners();
+
+            // Limpar o campo de URL
+            document.getElementById('external-banner-url').value = '';
+
+            alert(`Banner "${title}" adicionado com sucesso! Ele aparecerá no carrossel principal da página.`);
+        }
+
+        // Função para adicionar banner secundário com URL externa
+        function addExternalSecondaryBanner() {
+            const imageUrl = document.getElementById('external-banner-url').value.trim();
+
+            if (!imageUrl) {
+                alert('Por favor, insira a URL da imagem');
+                return;
+            }
+
+            if (!isValidURL(imageUrl)) {
+                alert('Por favor, insira uma URL válida');
+                return;
+            }
+
+            const link = prompt('Digite o link do banner secundário (ou deixe vazio para #):') || '#';
+
+            const newSecondaryBanner = {
+                id: 'secondary_' + Date.now(),
+                imageUrl: imageUrl,
+                link: link
+            };
+
+            secondaryBanners.push(newSecondaryBanner);
+            saveSecondaryBanners();
+
+            // Limpar o campo de URL
+            document.getElementById('external-banner-url').value = '';
+
+            alert(`Banner secundário adicionado com sucesso! Ele aparecerá na seção de banners menores da página.`);
+        }
+
+        // Função para fazer upload de imagem de banner
+        function uploadBannerImage() {
+            const fileInput = document.getElementById('banner-image-upload');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                alert('Por favor, selecione uma imagem primeiro');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('image', file);
+
+            fetch('/api/upload', {
+                method: 'POST',
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                },
+                body: formData
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.url) {
+                        alert('Imagem enviada com sucesso! Agora você pode usar esta imagem como banner.');
+                        // Limpar o input e preview
+                        fileInput.value = '';
+                        document.getElementById('banner-image-preview').style.display = 'none';
+                        // Recarregar a lista de arquivos
+                        loadBannerFiles();
+                    } else {
+                        alert('Erro ao enviar imagem');
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro no upload:', error);
+                    alert('Erro ao enviar imagem');
+                });
+        }
+
+        function editBanner(id) {
+            const banner = banners.find(b => String(b.id) === String(id));
+            if (!banner) return;
+
+            editingBanner = banner;
+
+            document.getElementById('edit-banner-id').value = banner.id;
+            document.getElementById('edit-banner-image').value = banner.imageUrl;
+            document.getElementById('edit-banner-title').value = banner.title;
+            document.getElementById('edit-banner-link').value = banner.link;
+
+            document.getElementById('edit-banner-form').style.display = 'block';
+            const addForm = document.getElementById('add-banner-form');
+            if (addForm) addForm.style.display = 'none';
+        }
+
+        document.getElementById('edit-banner-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-banner-id').value;
+            const imageUrl = document.getElementById('edit-banner-image').value.trim();
+            const title = document.getElementById('edit-banner-title').value.trim();
+            const link = document.getElementById('edit-banner-link').value.trim();
+
+            if (!imageUrl || !title || !link) return;
+
+            const index = banners.findIndex(b => String(b.id) === String(id));
+            if (index !== -1) {
+                banners[index] = { id, imageUrl, title, link };
+                saveBanners(e.target.querySelector('button[type="submit"]'));
+            }
+            cancelEditBanner();
+        });
+
+        function cancelEditBanner() {
+            editingBanner = null;
+            document.getElementById('edit-banner-form').style.display = 'none';
+            const addForm = document.getElementById('add-banner-form');
+            if (addForm) addForm.style.display = 'block';
+        }
+
+        function removeBanner(id) {
+            if (!confirm('Tem certeza que deseja remover este banner?')) {
+                return;
+            }
+            banners = banners.filter(b => b.id !== id);
+            saveBanners();
+        }
+
+        function renderSecondaryBanners() {
+            const tbody = document.getElementById('secondary-banners-table-body');
+            tbody.innerHTML = '';
+            secondaryBanners.forEach(banner => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${banner.id}</td>
+                    <td><img src="${banner.imageUrl}" alt="Banner Secundário" style="width:60px;height:60px;object-fit:contain;"></td>
+                    <td><a href="${banner.link}" target="_blank">${banner.link.substring(0, 30)}...</a></td>
+                    <td>
+                        <button class="btn edit-btn" onclick="editSecondaryBanner('${banner.id}')">Editar</button>
+                        <button class="btn remove-btn" onclick="removeSecondaryBanner('${banner.id}')">Remover</button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+
+
+        function editSecondaryBanner(id) {
+            const banner = secondaryBanners.find(b => String(b.id) === String(id));
+            if (!banner) return;
+            editingSecondaryBanner = banner;
+            document.getElementById('edit-secondary-banner-id').value = banner.id;
+            document.getElementById('edit-secondary-banner-image').value = banner.imageUrl;
+            document.getElementById('edit-secondary-banner-link').value = banner.link;
+            document.getElementById('edit-secondary-banner-form').style.display = 'block';
+            const addSecForm = document.getElementById('add-secondary-banner-form');
+            if (addSecForm) addSecForm.style.display = 'none';
+        }
+        document.getElementById('edit-secondary-banner-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const id = document.getElementById('edit-secondary-banner-id').value;
+            const imageUrl = document.getElementById('edit-secondary-banner-image').value.trim();
+            const link = document.getElementById('edit-secondary-banner-link').value.trim();
+            if (!imageUrl || !link) return;
+            const index = secondaryBanners.findIndex(b => String(b.id) === String(id));
+            if (index !== -1) {
+                secondaryBanners[index] = { id, imageUrl, link };
+                saveSecondaryBanners(e.target.querySelector('button[type="submit"]'));
+            }
+            cancelEditSecondaryBanner();
+        });
+        function cancelEditSecondaryBanner() {
+            editingSecondaryBanner = null;
+            document.getElementById('edit-secondary-banner-form').style.display = 'none';
+            const addSecForm = document.getElementById('add-secondary-banner-form');
+            if (addSecForm) addSecForm.style.display = 'block';
+        }
+        function removeSecondaryBanner(id) {
+            if (!confirm('Tem certeza que deseja remover este banner?')) return;
+            secondaryBanners = secondaryBanners.filter(b => String(b.id) !== String(id));
+            saveSecondaryBanners();
+        }
+
+        function exportProducts() {
+            // Criar um objeto Blob com os dados dos produtos
+            const dataStr = JSON.stringify(products, null, 2);
+            const blob = new Blob([dataStr], { type: 'application/json' });
+
+            // Criar um link para download e clicar nele automaticamente
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'produtos_ofertas_ninja.json';
+            document.body.appendChild(a);
+            a.click();
+
+            // Limpar
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+        }
+
+        function importProducts(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const importedProducts = JSON.parse(e.target.result);
+
+                    // Verificar se os dados importados têm o formato correto
+                    if (!Array.isArray(importedProducts)) {
+                        throw new Error('Formato inválido: os dados devem ser um array de produtos');
+                    }
+
+                    // Verificar se cada produto tem os campos necessários
+                    const isValid = importedProducts.every(p =>
+                        p.id && p.title && p.description && p.link && p.image
+                    );
+
+                    if (!isValid) {
+                        throw new Error('Formato inválido: alguns produtos não têm todos os campos necessários');
+                    }
+
+                    // Atualizar produtos e salvar
+                    products = importedProducts;
+                    saveProducts();
+                    alert('Produtos importados com sucesso!');
+                } catch (error) {
+                    alert('Erro ao importar produtos: ' + error.message);
+                }
+
+                // Limpar o input de arquivo
+                document.getElementById('import-file').value = '';
+            };
+
+            reader.readAsText(file);
+        }
+
+        // Adicionar eventos para os botões de importar e exportar
+        document.getElementById('export-btn').addEventListener('click', exportProducts);
+        document.getElementById('import-btn').addEventListener('click', () => {
+            document.getElementById('import-file').click();
+        });
+        document.getElementById('import-file').addEventListener('change', importProducts);
+
+        // Adicionar evento para o campo de pesquisa
+        document.getElementById('dashboard-search').addEventListener('input', searchDashboardProducts);
+
+        function logout() {
+            // Limpar todos os dados de autenticação
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authToken');
+            localStorage.clear(); // Limpar todo o localStorage
+            
+            // Limpar sessionStorage também
+            sessionStorage.clear();
+            
+            // Limpar cookies
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            
+            // Forçar limpeza de cache do navegador
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                    }
+                });
+            }
+            
+            // Limpar variáveis de estado
+            isAuthenticated = false;
+            
+            // Redirecionar para página de login
+            window.location.href = 'auth.html';
+        }
+
+        document.getElementById('logout-btn').addEventListener('click', performDashboardLogout);
+
+        // Inicialização
+        checkAuth();
+        loadProducts(); // Carregar produtos primeiro
+        loadBanners(); // New: Load banners on dashboard initialization
+        loadSecondaryBanners(); // New: Load secondary banners on dashboard initialization
+        loadCategories();
+        loadBannerFiles(); // New: Load banner files on dashboard initialization
+
+    // Atualizar exibição do plano atual
+    updateCurrentPlanDisplay();
+
+        // Definir filtro de data padrão (dia vigente)
+        setDefaultDateFilter();
+
+        document.getElementById('banner-image-upload').addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const preview = document.getElementById('banner-image-preview');
+            preview.src = URL.createObjectURL(file);
+            preview.style.display = 'block';
+        });
+
+
+
+        function validateProductData(title, description, link, image) {
+            const errors = [];
+
+            if (!title || title.length < 3) {
+                errors.push('O título deve ter pelo menos 3 caracteres');
+            }
+
+            if (!description || description.length < 10) {
+                errors.push('A descrição deve ter pelo menos 10 caracteres');
+            }
+
+            if (!link || !isValidURL(link)) {
+                errors.push('O link deve ser uma URL válida');
+            }
+
+            if (!image || !isValidURL(image)) {
+                errors.push('A imagem deve ser uma URL válida');
+            }
+
+            return errors;
+        }
+
+        function isValidURL(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Funções para gerenciar arquivos de banner
+        function loadBannerFiles() {
+            fetch('/api/banner-files', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+                .then(response => response.json())
+                .then(files => {
+                    renderBannerFiles(files);
+                })
+                .catch(error => {
+                    console.error('Erro ao carregar arquivos de banner:', error);
+                    document.getElementById('banner-files-container').innerHTML = '<p style="color: #ff6b6b;">Erro ao carregar arquivos de banner</p>';
+                });
+        }
+
+        function renderBannerFiles(files) {
+            const container = document.getElementById('banner-files-container');
+
+            if (!files || files.length === 0) {
+                container.innerHTML = '<p style="color: #ccc;">Nenhum arquivo de banner encontrado na pasta /banners</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+
+            files.forEach(file => {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'banner-file-item';
+
+                const fileSize = formatFileSize(file.size);
+                const createdAt = new Date(file.createdAt).toLocaleDateString('pt-BR');
+
+                fileItem.innerHTML = `
+            <img src="${file.url}" alt="${file.filename}" class="banner-file-preview">
+            <div class="banner-file-info">
+                <div class="banner-file-name">${file.filename}</div>
+                <div class="banner-file-details">
+                    Tamanho: ${fileSize} | Criado em: ${createdAt}
+                </div>
+            </div>
+            <div class="banner-file-actions">
+                <button class="use-as-banner-btn" onclick="useAsBanner('${file.url}', '${file.filename}')">
+                    Usar como Banner Principal
+                </button>
+                <button class="use-as-banner-btn" onclick="useAsSecondaryBanner('${file.url}', '${file.filename}')">
+                    Usar como Banner Secundário
+                </button>
+                <button class="delete-file-btn" onclick="deleteBannerFile('${file.filename}')">
+                    Excluir
+                </button>
+            </div>
+        `;
+
+                container.appendChild(fileItem);
+            });
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function useAsBanner(imageUrl, filename) {
+            const title = prompt('Digite o título do banner:');
+            if (!title) return;
+
+            const link = prompt('Digite o link do banner (ou deixe vazio para #):') || '#';
+
+            const newBanner = {
+                id: 'banner_' + Date.now(),
+                imageUrl: imageUrl,
+                title: title,
+                link: link
+            };
+
+            banners.push(newBanner);
+            saveBanners();
+
+            alert(`Banner "${title}" adicionado com sucesso! Ele aparecerá no carrossel principal da página.`);
+        }
+
+        function useAsSecondaryBanner(imageUrl, filename) {
+            const link = prompt('Digite o link do banner secundário (ou deixe vazio para #):') || '#';
+
+            const newSecondaryBanner = {
+                id: 'secondary_' + Date.now(),
+                imageUrl: imageUrl,
+                link: link
+            };
+
+            secondaryBanners.push(newSecondaryBanner);
+            saveSecondaryBanners();
+
+            alert(`Banner secundário adicionado com sucesso! Ele aparecerá na seção de banners menores da página.`);
+        }
+
+        function deleteBannerFile(filename) {
+            if (!confirm(`Tem certeza que deseja excluir o arquivo "${filename}"?`)) {
+                return;
+            }
+
+            fetch(`/api/banner-files/${encodeURIComponent(filename)}`, {
+                method: 'DELETE'
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.ok) {
+                        alert('Arquivo excluído com sucesso!');
+                        loadBannerFiles(); // Recarregar a lista
+                    } else {
+                        alert('Erro ao excluir arquivo: ' + data.error);
+                    }
+                })
+                .catch(error => {
+                    console.error('Erro ao excluir arquivo:', error);
+                    alert('Erro ao excluir arquivo');
+                });
+        }
+
+        // ===== FUNÇÕES DE SUBDOMÍNIO =====
+        
+        let currentSubdomain = null;
+        let isEditingSubdomain = false;
+
+        // Carregar informações do subdomínio
+        function loadSubdomainInfo() {
+            fetch('/api/subdomain', {
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.ok && data.subdomain) {
+                    currentSubdomain = data.subdomain;
+                    showSubdomainInfo();
+                } else {
+                    showNoSubdomain();
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao carregar subdomínio:', error);
+                showNoSubdomain();
+            });
+        }
+
+        function showSubdomainInfo() {
+            document.getElementById('subdomain-info').style.display = 'block';
+            document.getElementById('no-subdomain').style.display = 'none';
+            document.getElementById('subdomain-form').style.display = 'none';
+            
+            document.getElementById('current-subdomain').textContent = currentSubdomain.name;
+            
+            // Verificar se estamos em localhost ou produção
+            const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+            
+            if (isLocalhost) {
+                // Para desenvolvimento local
+                document.getElementById('subdomain-link').href = `http://localhost:3000/loja/${currentSubdomain.name}`;
+                document.getElementById('subdomain-link').textContent = `localhost:3000/loja/${currentSubdomain.name}`;
+            } else {
+                // Para produção
+                document.getElementById('subdomain-link').href = `http://${currentSubdomain.name}.ofertasninja.com`;
+                document.getElementById('subdomain-link').textContent = `${currentSubdomain.name}.ofertasninja.com`;
+            }
+        }
+
+        function showNoSubdomain() {
+            document.getElementById('subdomain-info').style.display = 'none';
+            document.getElementById('no-subdomain').style.display = 'block';
+            document.getElementById('subdomain-form').style.display = 'none';
+        }
+
+        function showSubdomainForm() {
+            document.getElementById('subdomain-form').style.display = 'block';
+            document.getElementById('subdomain-info').style.display = 'none';
+            document.getElementById('no-subdomain').style.display = 'none';
+            
+            // Limpar formulário
+            document.getElementById('subdomain-name').value = '';
+            document.getElementById('store-title').value = '';
+            document.getElementById('store-description').value = '';
+            
+            isEditingSubdomain = false;
+        }
+
+        function editSubdomain() {
+            showSubdomainForm();
+            
+            // Preencher formulário com dados atuais
+            document.getElementById('subdomain-name').value = currentSubdomain.name;
+            document.getElementById('store-title').value = currentSubdomain.storeTitle || '';
+            document.getElementById('store-description').value = currentSubdomain.storeDescription || '';
+            
+            isEditingSubdomain = true;
+        }
+
+        function cancelSubdomainForm() {
+            if (currentSubdomain) {
+                showSubdomainInfo();
+            } else {
+                showNoSubdomain();
+            }
+        }
+
+        function deleteSubdomain() {
+            if (!confirm('Tem certeza que deseja remover seu subdomínio? Esta ação não pode ser desfeita.')) {
+                return;
+            }
+
+            fetch('/api/subdomain', {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': 'Bearer ' + localStorage.getItem('token')
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.ok) {
+                    currentSubdomain = null;
+                    showMessage('success', 'Subdomínio removido com sucesso!');
+                    showNoSubdomain();
+                } else {
+                    showMessage('error', data.error || 'Erro ao remover subdomínio');
+                }
+            })
+            .catch(error => {
+                console.error('Erro ao remover subdomínio:', error);
+                showMessage('error', 'Erro ao remover subdomínio');
+            });
+        }
+
+        // Adicionar event listener para o formulário de subdomínio
+        document.addEventListener('DOMContentLoaded', function() {
+            const subdomainForm = document.getElementById('subdomain-form');
+            if (subdomainForm) {
+                subdomainForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    const subdomainName = document.getElementById('subdomain-name').value.trim();
+                    const storeTitle = document.getElementById('store-title').value.trim();
+                    const storeDescription = document.getElementById('store-description').value.trim();
+                    
+                    if (!subdomainName) {
+                        showMessage('error', 'Por favor, insira um nome para o subdomínio');
+                        return;
+                    }
+                    
+                    if (!/^[a-z0-9-]+$/.test(subdomainName)) {
+                        showMessage('error', 'O nome do subdomínio deve conter apenas letras minúsculas, números e hífens');
+                        return;
+                    }
+                    
+                    const subdomainData = {
+                        name: subdomainName,
+                        storeTitle: storeTitle,
+                        storeDescription: storeDescription
+                    };
+                    
+                    const method = isEditingSubdomain ? 'PUT' : 'POST';
+                    
+                    fetch('/api/subdomain', {
+                        method: method,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': 'Bearer ' + localStorage.getItem('token')
+                        },
+                        body: JSON.stringify(subdomainData)
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.ok) {
+                            currentSubdomain = data.subdomain;
+                            showMessage('success', isEditingSubdomain ? 'Subdomínio atualizado com sucesso!' : 'Subdomínio criado com sucesso!');
+                            showSubdomainInfo();
+                        } else {
+                            showMessage('error', data.error || 'Erro ao salvar subdomínio');
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Erro ao salvar subdomínio:', error);
+                        showMessage('error', 'Erro ao salvar subdomínio');
+                    });
+                });
+            }
+        });
+
+        function showMessage(type, message) {
+            const messageDiv = document.getElementById('subdomain-message');
+            messageDiv.textContent = message;
+            messageDiv.style.display = 'block';
+            
+            if (type === 'success') {
+                messageDiv.style.background = 'rgba(34, 197, 94, 0.2)';
+                messageDiv.style.border = '1px solid rgba(34, 197, 94, 0.3)';
+                messageDiv.style.color = '#86efac';
+            } else {
+                messageDiv.style.background = 'rgba(239, 68, 68, 0.2)';
+                messageDiv.style.border = '1px solid rgba(239, 68, 68, 0.3)';
+                messageDiv.style.color = '#fca5a5';
+            }
+            
+            setTimeout(() => {
+                messageDiv.style.display = 'none';
+            }, 5000);
+        }
+
+        // Carregar subdomínio quando a aba for ativada
+        function loadSubdomainTab() {
+            loadSubdomainInfo();
+        }
+    </script>
+</body>
+
+</html>

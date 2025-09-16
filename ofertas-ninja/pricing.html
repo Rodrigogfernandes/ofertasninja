@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ofertas Ninja - Planos e Preços</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline {
+            border: 1px solid #fbbf24;
+            color: #fbbf24;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: #fbbf24;
+            color: #000;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 40px;
+        }
+
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-card.featured {
+            border-color: #fbbf24;
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured::before {
+            content: 'Mais Popular';
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background: #fbbf24;
+            color: #000;
+            padding: 5px 40px;
+            transform: rotate(45deg);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #fbbf24;
+        }
+
+        .plan-price {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .plan-price .currency {
+            font-size: 1.5rem;
+            vertical-align: top;
+        }
+
+        .plan-price .period {
+            font-size: 1rem;
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .plan-description {
+            color: #94a3b8;
+            margin-bottom: 30px;
+        }
+
+        .features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button.primary {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            color: #000;
+        }
+
+        .cta-button.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(251, 191, 36, 0.3);
+        }
+
+        .cta-button.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-button.secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .faq-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #fbbf24;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 200px;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.active {
+            transform: rotate(180deg);
+        }
+
+        .footer {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 40px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            color: #94a3b8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Ofertas Ninja</div>
+            <div class="nav-buttons">
+                <a href="/auth.html" class="btn btn-outline">Entrar</a>
+                <a href="/auth.html" class="btn btn-primary">Começar Grátis</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Escolha o Plano Perfeito</h1>
+        <p>Comece gratuitamente e escale conforme seu negócio cresce</p>
+    </section>
+
+    <section class="pricing-container">
+        <div class="pricing-grid">
+            <!-- Plano Gratuito -->
+            <div class="pricing-card">
+                <h3 class="plan-name">Gratuito</h3>
+                <div class="plan-price">
+                    <span class="currency">R$</span>0
+                    <span class="period">/mês</span>
+                </div>
+                <p class="plan-description">Perfeito para começar e testar a plataforma</p>
+                <ul class="features">
+                    <li>Até 10 produtos</li>
+                    <li>Até 3 banners</li>
+                    <li>Analytics básicos</li>
+                    <li>Suporte por email</li>
+                    <li>100 cliques/dia</li>
+                    <li>1.000 visitas/mês</li>
+                </ul>
+                <button class="cta-button secondary" onclick="selectPlan('free')">Começar Grátis</button>
+            </div>
+
+            <!-- Plano Básico -->
+            <div class="pricing-card">
+                <h3 class="plan-name">Básico</h3>
+                <div class="plan-price">
+                    <span class="currency">R$</span>29,90
+                    <span class="period">/mês</span>
+                </div>
+                <p class="plan-description">Ideal para pequenos negócios</p>
+                <ul class="features">
+                    <li>Até 100 produtos</li>
+                    <li>Até 10 banners</li>
+                    <li>Analytics avançados</li>
+                    <li>Relatórios detalhados</li>
+                    <li>Suporte por email</li>
+                    <li>Domínio personalizado</li>
+                    <li>1.000 cliques/dia</li>
+                    <li>10.000 visitas/mês</li>
+                </ul>
+                <button class="cta-button primary" onclick="selectPlan('basic')">Escolher Básico</button>
+            </div>
+
+            <!-- Plano Profissional -->
+            <div class="pricing-card featured">
+                <h3 class="plan-name">Profissional</h3>
+                <div class="plan-price">
+                    <span class="currency">R$</span>79,90
+                    <span class="period">/mês</span>
+                </div>
+                <p class="plan-description">Para negócios em crescimento</p>
+                <ul class="features">
+                    <li>Até 500 produtos</li>
+                    <li>Até 25 banners</li>
+                    <li>Analytics avançados</li>
+                    <li>Relatórios personalizados</li>
+                    <li>Integrações com APIs</li>
+                    <li>Suporte prioritário</li>
+                    <li>Domínio personalizado</li>
+                    <li>White label</li>
+                    <li>5.000 cliques/dia</li>
+                    <li>50.000 visitas/mês</li>
+                </ul>
+                <button class="cta-button primary" onclick="selectPlan('professional')">Escolher Profissional</button>
+            </div>
+
+            <!-- Plano Enterprise -->
+            <div class="pricing-card">
+                <h3 class="plan-name">Enterprise</h3>
+                <div class="plan-price">
+                    <span class="currency">R$</span>199,90
+                    <span class="period">/mês</span>
+                </div>
+                <p class="plan-description">Para grandes empresas</p>
+                <ul class="features">
+                    <li>Até 1.000 produtos</li>
+                    <li>Até 50 banners</li>
+                    <li>Analytics avançados</li>
+                    <li>Relatórios personalizados</li>
+                    <li>Integrações com APIs</li>
+                    <li>Suporte dedicado</li>
+                    <li>Domínio personalizado</li>
+                    <li>White label completo</li>
+                    <li>Acesso à API</li>
+                    <li>Cliques ilimitados</li>
+                    <li>Visitas ilimitadas</li>
+                </ul>
+                <button class="cta-button primary" onclick="selectPlan('enterprise')">Falar com Vendas</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section">
+        <h2>Perguntas Frequentes</h2>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Posso mudar de plano a qualquer momento?</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                Sim! Você pode fazer upgrade ou downgrade do seu plano a qualquer momento. As mudanças são aplicadas
+                imediatamente e o valor é ajustado proporcionalmente.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Há taxa de cancelamento?</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                Não! Você pode cancelar sua assinatura a qualquer momento sem taxas adicionais. Seu acesso permanece
+                ativo até o final do período pago.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>O plano gratuito tem limitações de tempo?</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                Não! O plano gratuito não expira e você pode usá-lo indefinidamente. É perfeito para testar a plataforma
+                e começar seu negócio.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Oferecem suporte técnico?</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                Sim! Todos os planos incluem suporte por email. Os planos Profissional e Enterprise incluem suporte
+                prioritário e dedicado respectivamente.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" onclick="toggleFAQ(this)">
+                <span>Posso usar minha própria URL?</span>
+                <span class="toggle-icon">▼</span>
+            </div>
+            <div class="faq-answer">
+                Sim! A partir do plano Básico, você pode conectar seu próprio domínio. Os planos superiores incluem
+                white label para personalização completa.
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 Ofertas Ninja. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="logout-utils.js"></script>
+    <script>
+        function selectPlan(plan) {
+            if (plan === 'free') {
+                window.location.href = '/auth.html';
+            } else if (plan === 'enterprise') {
+                // Implementar chat de vendas ou formulário de contato
+                alert('Entre em contato conosco para o plano Enterprise: contato@ofertasninja.com');
+            } else {
+                // Redirecionar para checkout
+                window.location.href = `/checkout.html?plan=${plan}`;
+            }
+        }
+
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+
+            if (answer.classList.contains('active')) {
+                answer.classList.remove('active');
+                icon.classList.remove('active');
+            } else {
+                // Fechar todas as outras FAQs
+                document.querySelectorAll('.faq-answer').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                document.querySelectorAll('.toggle-icon').forEach(icon => {
+                    icon.classList.remove('active');
+                });
+
+                // Abrir a FAQ clicada
+                answer.classList.add('active');
+                icon.classList.add('active');
+            }
+        }
+
+        // Verificar se usuário está logado
+        window.addEventListener('load', () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                // Usuário logado, mostrar botão de dashboard
+                const navButtons = document.querySelector('.nav-buttons');
+                navButtons.innerHTML = `
+                    <a href="/dashboard.html" class="btn btn-primary">Dashboard</a>
+                    <a href="#" class="btn btn-outline" onclick="performPricingLogout()">Sair</a>
+                `;
+            }
+        });
+
+        function logout() {
+            // Limpar todos os dados de autenticação
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+            localStorage.removeItem('authToken');
+            localStorage.clear(); // Limpar todo o localStorage
+            
+            // Limpar sessionStorage também
+            sessionStorage.clear();
+            
+            // Limpar cookies
+            document.cookie.split(";").forEach(function(c) { 
+                document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+            });
+            
+            // Forçar limpeza de cache do navegador
+            if ('caches' in window) {
+                caches.keys().then(function(names) {
+                    for (let name of names) {
+                        caches.delete(name);
+                    }
+                });
+            }
+            
+            // Redirecionar para página de login
+            window.location.href = '/auth.html';
+        }
+    </script>
+</body>
+
+</html>
